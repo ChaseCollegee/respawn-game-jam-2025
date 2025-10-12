@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3 uid="uid://cry57662ndqi"]
+
+[ext_resource type="Texture2D" uid="uid://dae8o3jxk24xk" path="res://Sprites/Truck.png" id="1_3oxnl"]
+[ext_resource type="Script" path="res://Scripts/Cashout.gd" id="3_6ra1q"]
+[ext_resource type="Script" path="res://Scripts/Escape.gd" id="4_d30p3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6vovq"]
+radius = 21.095
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xaql"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2bwu"]
+bg_color = Color(0.215686, 0.588235, 0.215686, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1j3tm"]
+radius = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0aldc"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mdcbi"]
+bg_color = Color(0.215686, 0.215686, 0.588235, 1)
+
+[node name="Truck" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3oxnl")
+
+[node name="Cashout" type="Node2D" parent="."]
+script = ExtResource("3_6ra1q")
+maxInteractionTime = 1.5
+
+[node name="CashoutArea" type="Area2D" parent="Cashout"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cashout/CashoutArea"]
+position = Vector2(33, -10)
+shape = SubResource("CircleShape2D_6vovq")
+
+[node name="CashoutBar" type="ProgressBar" parent="Cashout"]
+modulate = Color(1, 1, 1, 0.705882)
+offset_left = 10.0
+offset_top = -44.0
+offset_right = 56.0
+offset_bottom = -32.0
+theme_override_styles/background = SubResource("StyleBoxFlat_3xaql")
+theme_override_styles/fill = SubResource("StyleBoxFlat_v2bwu")
+show_percentage = false
+
+[node name="Cashout" type="RichTextLabel" parent="Cashout"]
+texture_filter = 1
+offset_left = -9.0
+offset_top = 11.0
+offset_right = 75.0
+offset_bottom = 35.0
+bbcode_enabled = true
+text = "[center]Cashout[/center]"
+
+[node name="Escape" type="Node2D" parent="."]
+script = ExtResource("4_d30p3")
+maxInteractionTime = 4.0
+
+[node name="EscapeArea" type="Area2D" parent="Escape"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escape/EscapeArea"]
+position = Vector2(-14, -17)
+shape = SubResource("CircleShape2D_1j3tm")
+
+[node name="EscapeBar" type="ProgressBar" parent="Escape"]
+modulate = Color(1, 1, 1, 0.705882)
+offset_left = -37.0
+offset_top = -44.0
+offset_right = 9.0
+offset_bottom = -32.0
+theme_override_styles/background = SubResource("StyleBoxFlat_0aldc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mdcbi")
+show_percentage = false
+
+[node name="Escape" type="RichTextLabel" parent="Escape"]
+texture_filter = 1
+offset_left = -56.0
+offset_top = -6.0
+offset_right = 28.0
+offset_bottom = 18.0
+bbcode_enabled = true
+text = "[center]Escape![/center]"

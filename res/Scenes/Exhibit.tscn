@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3 uid="uid://6j3ljbucoxun"]
+
+[ext_resource type="Script" path="res://Scripts/Exhibit.gd" id="1_sdedo"]
+[ext_resource type="Texture2D" uid="uid://cgclf6rmeifyt" path="res://Sprites/Exhibit Placeholder.png" id="2_yafd8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g0y4j"]
+radius = 27.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wm401"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25tvy"]
+bg_color = Color(0.901961, 0.901961, 0.196078, 1)
+
+[node name="Exhibit" type="Node2D"]
+script = ExtResource("1_sdedo")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_g0y4j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_yafd8")
+
+[node name="Price" type="RichTextLabel" parent="."]
+visible = false
+texture_filter = 1
+offset_left = -46.0
+offset_top = -40.0
+offset_right = 46.0
+offset_bottom = -16.0
+bbcode_enabled = true
+text = "Price"
+
+[node name="Name" type="RichTextLabel" parent="."]
+visible = false
+texture_filter = 1
+offset_left = -56.0
+offset_top = -57.0
+offset_right = 60.0
+offset_bottom = -33.0
+scale = Vector2(0.96376, 1.01268)
+bbcode_enabled = true
+text = "Name"
+
+[node name="SizeReminder" type="RichTextLabel" parent="."]
+visible = false
+texture_filter = 1
+offset_left = -66.0
+offset_top = 33.0
+offset_right = 71.0
+offset_bottom = 57.0
+scale = Vector2(0.96376, 1.01268)
+bbcode_enabled = true
+text = "Size reminder"
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.705882)
+offset_left = -31.0
+offset_top = 17.0
+offset_right = 31.0
+offset_bottom = 31.0
+theme_override_styles/background = SubResource("StyleBoxFlat_wm401")
+theme_override_styles/fill = SubResource("StyleBoxFlat_25tvy")
+show_percentage = false

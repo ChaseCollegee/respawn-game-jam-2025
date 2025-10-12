@@ -1,0 +1,176 @@
+[gd_scene load_steps=9 format=3 uid="uid://br6yn167m1rf2"]
+
+[ext_resource type="Texture2D" uid="uid://byynpi0mwj7bc" path="res://Sprites/Backpack.png" id="1_0kmkw"]
+[ext_resource type="Script" path="res://Scripts/UI.gd" id="1_37w1o"]
+[ext_resource type="Texture2D" uid="uid://sxubaskgcbsj" path="res://Sprites/Available Slot.png" id="2_2fqgk"]
+[ext_resource type="Texture2D" uid="uid://dy41302fx52av" path="res://Sprites/Day Clock.png" id="4_m872u"]
+[ext_resource type="Texture2D" uid="uid://k6bxo15vpkef" path="res://Sprites/Clock Hand.png" id="5_px516"]
+[ext_resource type="Texture2D" uid="uid://c7vpnwodhxn62" path="res://Sprites/Thief.png" id="6_8ykot"]
+[ext_resource type="Script" path="res://Scripts/TransitionScreen.gd" id="7_orfr0"]
+[ext_resource type="Texture2D" uid="uid://y3j568hxraeu" path="res://Sprites/Button.png" id="8_xin1e"]
+
+[node name="UI" type="CanvasLayer"]
+offset = Vector2(512, 256)
+transform = Transform2D(1, 0, 0, 1, 512, 256)
+script = ExtResource("1_37w1o")
+
+[node name="Backpack" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 236)
+texture = ExtResource("1_0kmkw")
+
+[node name="Slot1" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-220, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot2" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-180, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot3" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-140, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot4" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-100, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot5" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-60, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot6" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-20, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot7" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(20, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot8" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(60, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot9" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(100, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot10" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(140, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot11" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(180, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Slot12" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(220, 0)
+texture = ExtResource("2_2fqgk")
+
+[node name="Item1" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-220, 0)
+
+[node name="Item2" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-180, 0)
+
+[node name="Item3" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-140, 0)
+
+[node name="Item4" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-100, 0)
+
+[node name="Item5" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-60, 0)
+
+[node name="Item6" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(-20, 0)
+
+[node name="Item7" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(20, 0)
+
+[node name="Item8" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(60, 0)
+
+[node name="Item9" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(100, 0)
+
+[node name="Item10" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(140, 0)
+
+[node name="Item11" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(180, 0)
+
+[node name="Item12" type="Sprite2D" parent="Backpack"]
+texture_filter = 1
+position = Vector2(220, 0)
+
+[node name="Clock" type="Sprite2D" parent="."]
+position = Vector2(-476, -220)
+texture = ExtResource("4_m872u")
+
+[node name="ClockHand" type="Sprite2D" parent="."]
+position = Vector2(-476, -220)
+texture = ExtResource("5_px516")
+
+[node name="TransitionScreen" type="TextureRect" parent="."]
+offset_left = -512.0
+offset_top = -316.0
+offset_right = 512.0
+offset_bottom = 316.0
+texture = ExtResource("6_8ykot")
+script = ExtResource("7_orfr0")
+
+[node name="ButtonSprite" type="Sprite2D" parent="TransitionScreen"]
+position = Vector2(512, 458)
+texture = ExtResource("8_xin1e")
+
+[node name="Button" type="Button" parent="TransitionScreen"]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 440.0
+offset_right = 560.0
+offset_bottom = 476.0
+text = "Continue"
+
+[node name="DayCounter" type="RichTextLabel" parent="TransitionScreen"]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 100.0
+offset_right = 608.0
+offset_bottom = 140.0
+bbcode_enabled = true
+text = "[center]Lunar Larceny"
+
+[node name="MoneyCounter" type="RichTextLabel" parent="TransitionScreen"]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 140.0
+offset_right = 704.0
+offset_bottom = 180.0
+bbcode_enabled = true
+text = "[center]Steal as much as you can!"
+
+[connection signal="button_up" from="TransitionScreen/Button" to="TransitionScreen" method="_on_button_button_up"]
