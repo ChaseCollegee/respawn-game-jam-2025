@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dnrriijueukeu"]
+
+[ext_resource type="Script" path="res://Scripts/Guard.gd" id="1_ikw75"]
+[ext_resource type="Texture2D" uid="uid://j0a6y38n8e0w" path="res://Sprites/Guard.png" id="1_x01dg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3t5wm"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d5y78"]
+size = Vector2(24, 24)
+
+[node name="Guard" type="CharacterBody2D"]
+script = ExtResource("1_ikw75")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_x01dg")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_3t5wm")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_d5y78")
