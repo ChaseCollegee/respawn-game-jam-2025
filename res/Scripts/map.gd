@@ -1,6 +1,8 @@
 extends Control
 
 
+signal heist_plan_updated(texture: ImageTexture)
+
 @onready var canvas_layer = $CanvasLayer
 @onready var draw_canvas = $CanvasLayer/PlayerDrawn
 
@@ -48,3 +50,5 @@ func draw_at_position(position: Vector2):
 	image.fill_rect(brush_rect, brush_color)
 
 	image_texture.update(image)
+	
+	emit_signal("heist_plan_updated", image_texture)

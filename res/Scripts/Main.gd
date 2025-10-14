@@ -3,6 +3,9 @@ extends Node
 class_name Main
 
 @export var playerStartPosition: Vector2
+# Map and Heist Plan
+@onready var map = $Map
+@onready var heist_plan = $HeistPlan
 
 var dayNumber: int = 0
 var isDay: bool = true
@@ -15,6 +18,9 @@ var nightLength: float = 60
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	endNight()
+	
+	# Map and Heist Plan
+	map.heist_plan_updated.connect(_on_map_texture_updated)
 
 func endNight():
 	timePassing = false
@@ -52,3 +58,7 @@ func _process(delta):
 	elif(!isDay && timePassed >= nightLength):
 		timePassed = nightLength * 0.75
 		#Increase guard hostility/awareness when implemented
+
+# Map and Heist Plan
+func _on_map_texture_updated(new_texture: ImageTexture):
+	heist_plan.texture = new_texture
