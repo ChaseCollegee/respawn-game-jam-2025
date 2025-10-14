@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://lp0o2esqqmux"]
+[gd_scene load_steps=17 format=4 uid="uid://lp0o2esqqmux"]
 
 [ext_resource type="Script" path="res://Scripts/Main.gd" id="1_dpira"]
 [ext_resource type="Script" path="res://Scripts/CanvasModulate.gd" id="1_mhxap"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cry57662ndqi" path="res://Scenes/Truck.tscn" id="9_lirmi"]
 [ext_resource type="Texture2D" uid="uid://2bagssdcv4cl" path="res://Sprites/Bush Creature.png" id="10_blva7"]
 [ext_resource type="Texture2D" uid="uid://j30qennelidn" path="res://Sprites/Tutorial Sprites/Tutorial Icon.png" id="11_3sysw"]
+[ext_resource type="PackedScene" uid="uid://byp6c3te4qncy" path="res://Scenes/Map.tscn" id="11_d2oaq"]
 [ext_resource type="Texture2D" uid="uid://b733pwm0qmc3n" path="res://Sprites/Tutorial Sprites/W-1.png.png" id="12_rml8o"]
 [ext_resource type="Texture2D" uid="uid://ddmlskx8nqxle" path="res://Sprites/Tutorial Sprites/S-1.png.png" id="13_jwxfl"]
 [ext_resource type="Texture2D" uid="uid://dcuw4jlsbhpw7" path="res://Sprites/Tutorial Sprites/D-1.png.png" id="14_kdofy"]
@@ -85,3 +86,5 @@ sprite = ExtResource("7_sbyhs")
 price = 1200
 size = 3
 maxInteractionTime = 3.0
+
+[node name="Map" parent="." instance=ExtResource("11_d2oaq")]
