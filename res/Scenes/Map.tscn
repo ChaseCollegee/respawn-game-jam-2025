@@ -28,3 +28,12 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 texture = ExtResource("1_ciyuf")
+
+[node name="PlayerDrawn" type="TextureRect" parent="CanvasLayer"]
+offset_left = 350.0
+offset_top = 171.0
+offset_right = 390.0
+offset_bottom = 211.0
+scale = Vector2(8.32, 5.8)
+
+[connection signal="gui_input" from="CanvasLayer/PlayerDrawn" to="." method="_on_player_drawn_gui_input"]
