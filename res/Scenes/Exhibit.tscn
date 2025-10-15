@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cgclf6rmeifyt" path="res://Sprites/Exhibit Placeholder.png" id="2_yafd8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g0y4j"]
-radius = 27.0
+radius = 39.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wm401"]
 bg_color = Color(0, 0, 0, 1)

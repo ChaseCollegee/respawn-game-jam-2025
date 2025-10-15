@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://lp0o2esqqmux"]
+[gd_scene load_steps=21 format=4 uid="uid://lp0o2esqqmux"]
 
 [ext_resource type="Script" path="res://Scripts/Main.gd" id="1_dpira"]
 [ext_resource type="Script" path="res://Scripts/CanvasModulate.gd" id="1_mhxap"]
@@ -15,7 +15,11 @@
 [ext_resource type="Texture2D" uid="uid://ddmlskx8nqxle" path="res://Sprites/Tutorial Sprites/S-1.png.png" id="13_jwxfl"]
 [ext_resource type="Texture2D" uid="uid://dcuw4jlsbhpw7" path="res://Sprites/Tutorial Sprites/D-1.png.png" id="14_kdofy"]
 [ext_resource type="Texture2D" uid="uid://dllkscxdmys26" path="res://Sprites/Tutorial Sprites/A-1.png.png" id="15_dgjmo"]
+[ext_resource type="PackedScene" uid="uid://okxdlpd0uuf0" path="res://Scenes/GuardManager.tscn" id="16_druow"]
 [ext_resource type="PackedScene" uid="uid://c6xk6qcnyc2gg" path="res://Scenes/Door.tscn" id="16_fnx86"]
+[ext_resource type="PackedScene" uid="uid://cvvou5peyexw2" path="res://Scenes/PatrolPoint.tscn" id="17_inaw8"]
+[ext_resource type="PackedScene" uid="uid://dnrriijueukeu" path="res://Scenes/Guard.tscn" id="17_wjwso"]
+[ext_resource type="PackedScene" uid="uid://0dsa27aj1u4h" path="res://Scenes/ReportPoint.tscn" id="18_fudf0"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_dpira")
@@ -115,6 +119,47 @@ clearance = 1
 
 [node name="Truck" parent="." instance=ExtResource("9_lirmi")]
 position = Vector2(224, 640)
+
+[node name="GuardManager" parent="." instance=ExtResource("16_druow")]
+
+[node name="PatrolPoint" parent="GuardManager" instance=ExtResource("17_inaw8")]
+position = Vector2(256, -160)
+
+[node name="PatrolPoint2" parent="GuardManager" instance=ExtResource("17_inaw8")]
+position = Vector2(-344, -176)
+
+[node name="PatrolPoint3" parent="GuardManager" instance=ExtResource("17_inaw8")]
+position = Vector2(-336, -1176)
+
+[node name="PatrolPoint4" parent="GuardManager" instance=ExtResource("17_inaw8")]
+position = Vector2(856, -1168)
+
+[node name="PatrolPoint5" parent="GuardManager" instance=ExtResource("17_inaw8")]
+position = Vector2(848, -168)
+
+[node name="ReportPoint" parent="GuardManager" instance=ExtResource("18_fudf0")]
+position = Vector2(208, -848)
+
+[node name="ReportPoint2" parent="GuardManager" instance=ExtResource("18_fudf0")]
+position = Vector2(304, -848)
+
+[node name="ReportPoint3" parent="GuardManager" instance=ExtResource("18_fudf0")]
+position = Vector2(208, -688)
+
+[node name="ReportPoint4" parent="GuardManager" instance=ExtResource("18_fudf0")]
+position = Vector2(304, -688)
+
+[node name="Guard" parent="GuardManager" instance=ExtResource("17_wjwso")]
+position = Vector2(208, -848)
+
+[node name="Guard2" parent="GuardManager" instance=ExtResource("17_wjwso")]
+position = Vector2(304, -848)
+
+[node name="Guard3" parent="GuardManager" instance=ExtResource("17_wjwso")]
+position = Vector2(208, -688)
+
+[node name="Guard4" parent="GuardManager" instance=ExtResource("17_wjwso")]
+position = Vector2(304, -688)
 
 [node name="Thief" parent="." instance=ExtResource("2_skkrm")]
 position = Vector2(256, 240)

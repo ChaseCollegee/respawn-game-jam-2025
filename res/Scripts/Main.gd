@@ -9,8 +9,10 @@ var isDay: bool = true
 var gracePeriod: float
 var timePassed: float
 var timePassing: bool
-var dayLength: float = 30
-var nightLength: float = 60
+var dayLength: float = 120
+var nightLength: float = 120
+var globalAwareness: float = 0
+var timesNightExtended: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -19,6 +21,7 @@ func _ready():
 func endNight():
 	timePassing = false
 	
+	globalAwareness = 0
 	isDay = true
 	dayNumber += 1
 	$Truck.position = Vector2(224, 640)
@@ -51,4 +54,5 @@ func _process(delta):
 		endDay()
 	elif(!isDay && timePassed >= nightLength):
 		timePassed = nightLength * 0.75
-		#Increase guard hostility/awareness when implemented
+		timesNightExtended += 1
+		globalAwareness += 20 * timesNightExtended

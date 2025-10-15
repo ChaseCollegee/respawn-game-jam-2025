@@ -5,6 +5,8 @@ class_name PatrolPoint
 var main
 var guardManager
 
+var nextPoint: PatrolPoint
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	var parent = get_parent()

@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dnrriijueukeu"]
+[gd_scene load_steps=10 format=3 uid="uid://dnrriijueukeu"]
 
 [ext_resource type="Script" path="res://Scripts/Guard.gd" id="1_ikw75"]
 [ext_resource type="Texture2D" uid="uid://j0a6y38n8e0w" path="res://Sprites/Guard.png" id="1_x01dg"]
+[ext_resource type="Script" path="res://Scripts/GuardVisionCone.gd" id="3_rjo4r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3t5wm"]
 size = Vector2(24, 24)
@@ -9,16 +10,72 @@ size = Vector2(24, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d5y78"]
 size = Vector2(24, 24)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxx4d"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qym6r"]
+bg_color = Color(0.901961, 0.901961, 0.196078, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bphip"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vr2ey"]
+bg_color = Color(1, 0, 0, 1)
+
 [node name="Guard" type="CharacterBody2D"]
 script = ExtResource("1_ikw75")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+target_desired_distance = 8.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_x01dg")
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_3t5wm")
+disabled = true
 
 [node name="Hitbox" type="Area2D" parent="."]
 
 [node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
 shape = SubResource("RectangleShape2D_d5y78")
+
+[node name="DetectionBar" type="ProgressBar" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.705882)
+offset_left = -15.0
+offset_top = 13.0
+offset_right = 15.0
+offset_bottom = 22.0
+theme_override_styles/background = SubResource("StyleBoxFlat_dxx4d")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qym6r")
+max_value = 1.2
+show_percentage = false
+
+[node name="ArrestBar" type="ProgressBar" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.705882)
+offset_left = -15.0
+offset_top = 13.0
+offset_right = 15.0
+offset_bottom = 22.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bphip")
+theme_override_styles/fill = SubResource("StyleBoxFlat_vr2ey")
+show_percentage = false
+
+[node name="VisionCone" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0.627451)
+scale = Vector2(1.5, 1.5)
+script = ExtResource("3_rjo4r")
+
+[node name="CollisionPolygon2D2" type="Polygon2D" parent="VisionCone"]
+color = Color(0, 0.588235, 0, 0.705882)
+polygon = PackedVector2Array(0, -84, 8, -83, 15, -82, 19, -81, 28, -78, 36, -74, 0, -12, -36, -74, -28, -78, -19, -81, -15, -82, -8, -83)
+
+[node name="VisionConeArea" type="Area2D" parent="VisionCone"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionCone/VisionConeArea"]
+polygon = PackedVector2Array(0, -84, 8, -83, 15, -82, 19, -81, 28, -78, 36, -74, 0, -12, -36, -74, -28, -78, -19, -81, -15, -82, -8, -83)
+
+[connection signal="area_entered" from="VisionCone/VisionConeArea" to="." method="_on_vision_cone_area_area_entered"]
+[connection signal="area_exited" from="VisionCone/VisionConeArea" to="." method="_on_vision_cone_area_area_exited"]

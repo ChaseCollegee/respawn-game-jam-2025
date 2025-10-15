@@ -6,6 +6,11 @@ var main
 
 var inputAngle: Vector2
 var speed: int = 96
+var dashing: bool = false
+var dashCooldown: int = 10
+var timeSinceDash: float = 5
+var dashDuration: float = 0.25
+var dashDestination: Vector2
 
 var targetInteractable
 var interactableList = []
@@ -32,11 +37,23 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
+	timeSinceDash += delta
 	if(main.timePassing):
-		#Uses Up/Left/Down/Right from Input Map to find the angle the player is moving, then update velocity and move player
-		inputAngle = Input.get_vector("Move Left", "Move Right", "Move Up", "Move Down")
-		velocity = inputAngle * speed
-		move_and_slide()
+		if(Input.is_action_just_pressed("Dash") && timeSinceDash > dashCooldown):
+			dashing = true
+			timeSinceDash = 0
+			dashDestination = get_global_mouse_position()
+		if(dashing):
+			inputAngle = (dashDestination - global_position).normalized()
+			velocity = inputAngle * speed * 5
+			move_and_slide()
+			if(timeSinceDash > dashDuration):
+				dashing = false
+		else:
+			#Uses Up/Left/Down/Right from Input Map to find the angle the player is moving, then update velocity and move player
+			inputAngle = Input.get_vector("Move Left", "Move Right", "Move Up", "Move Down")
+			velocity = inputAngle * speed
+			move_and_slide()
 	
 func _process(delta):
 	if(interactableList.size() > 0):
