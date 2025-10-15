@@ -49,7 +49,7 @@ offset_right = 15.0
 offset_bottom = 22.0
 theme_override_styles/background = SubResource("StyleBoxFlat_dxx4d")
 theme_override_styles/fill = SubResource("StyleBoxFlat_qym6r")
-max_value = 1.2
+max_value = 1.0
 show_percentage = false
 
 [node name="ArrestBar" type="ProgressBar" parent="."]
@@ -61,6 +61,7 @@ offset_right = 15.0
 offset_bottom = 22.0
 theme_override_styles/background = SubResource("StyleBoxFlat_bphip")
 theme_override_styles/fill = SubResource("StyleBoxFlat_vr2ey")
+max_value = 5.0
 show_percentage = false
 
 [node name="VisionCone" type="Node2D" parent="."]

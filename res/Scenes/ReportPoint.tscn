@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://0dsa27aj1u4h"]
 
 [ext_resource type="Script" path="res://Scripts/ReportPoint.gd" id="1_f2x0t"]
-[ext_resource type="Texture2D" uid="uid://b877gvy242ley" path="res://Sprites/Report Point-1.png.png" id="2_yikdj"]
+[ext_resource type="Texture2D" uid="uid://606hsbaldwci" path="res://Sprites/Report Point.png" id="2_eoffq"]
 
 [node name="ReportPoint" type="Node2D"]
 script = ExtResource("1_f2x0t")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_yikdj")
+texture = ExtResource("2_eoffq")

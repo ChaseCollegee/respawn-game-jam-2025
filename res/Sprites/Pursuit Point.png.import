@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b877gvy242ley"
-path="res://.godot/imported/Report Point-1.png.png-c0d24306c57413ab1199c46dfbd63cc1.ctex"
+path="res://.godot/imported/Pursuit Point.png-54be0cbbb36b3443509aac0d02a9c020.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Report Point-1.png.png"
-dest_files=["res://.godot/imported/Report Point-1.png.png-c0d24306c57413ab1199c46dfbd63cc1.ctex"]
+source_file="res://Sprites/Pursuit Point.png"
+dest_files=["res://.godot/imported/Pursuit Point.png-54be0cbbb36b3443509aac0d02a9c020.ctex"]
 
 [params]
 

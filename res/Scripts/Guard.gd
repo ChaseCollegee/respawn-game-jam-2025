@@ -15,15 +15,15 @@ var patrolTarget: Node2D = null
 var pathDistance: float
 var pathCompleted: bool = false
 var speed: float = 0
-var visionScale: float = 1
+var sweepScale: float = 1
 var rotationSpeed = 3
 
 var player: Player = null
 var thiefInView: bool = false
 var detectionTime: float = 0
-var maxDetectionTime: float = 1.2
+var maxDetectionTime: float = 1
+var lockdownDetectionTime: float = 0.5
 var inPursuit: bool = false
-var pursuitTime: float = 5
 var thiefInRange: bool = false
 var arrestTime: float = 0
 var maxArrestTime: float = 5
@@ -39,6 +39,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	player = main.player
 	$DetectionBar.value = detectionTime
 	$ArrestBar.value = arrestTime
 	if(inPursuit):
@@ -48,6 +49,10 @@ func _process(delta):
 	else:
 		$VisionCone/CollisionPolygon2D2.color = Color(0, 150, 0)
 	if(detectionTime > 0 && !inPursuit):
+		if(guardManager.lockdown):
+			$DetectionBar.max_value = lockdownDetectionTime
+		else:
+			$DetectionBar.max_value = maxDetectionTime
 		$DetectionBar.visible = true
 		$ArrestBar.visible = false
 	elif(arrestTime > 0):
@@ -61,6 +66,7 @@ func _process(delta):
 func _physics_process(delta):
 	if(main.timePassing):
 		$VisionCone.visible = true
+		inPursuit = false
 		currentPosition = global_position
 		if target != null:
 			navigationAgent2D.target_position = target.global_position
@@ -69,8 +75,12 @@ func _physics_process(delta):
 		else:
 			var nextPathPosition = navigationAgent2D.get_next_path_position()
 			velocity = currentPosition.direction_to(nextPathPosition) * speed
+		if(guardManager.lockdown && guardManager.thiefPositionKnown):
+			inPursuit = true
 		if(thiefInView):
 			detectionTime += delta
+			if(guardManager.lockdown):
+				maxDetectionTime = lockdownDetectionTime
 			if(detectionTime >= maxDetectionTime):
 				detectionTime = 0
 				inPursuit = true
@@ -80,33 +90,37 @@ func _physics_process(delta):
 			0:
 				$VisionCone.visible = false
 			1:
+				if(guardManager.lockdown):
+					velocity *= guardManager.runningScale
 				move_and_slide()
 				$VisionCone.rotation = velocity.angle() + PI/2
 			2:
 				move_and_slide()
-				$VisionCone.rotation = velocity.angle() + PI/2 + (PI/4) * sin(main.timePassed)
+				$VisionCone.rotation = velocity.angle() + PI/2 + (PI/4) * sin(main.timePassed * sweepScale)
 			3:
-				velocity *= 2
+				velocity *= guardManager.runningScale
 				move_and_slide()
 				$VisionCone.rotation = velocity.angle() + PI/2
 			4:
-				var direction_to_player = (player.position - global_position).normalized()
-				var target_angle = direction_to_player.angle()
+				var direction = (player.position - global_position).normalized()
+				var target_angle = direction.angle()
 				$VisionCone.rotation = lerp_angle($VisionCone.rotation, target_angle + deg_to_rad(90), delta * rotationSpeed)
 			5:
-				target = player
+				var direction = (guardManager.pursuitPoint.position - global_position).normalized()
+				var target_angle = direction.angle()
+				$VisionCone.rotation = target_angle + deg_to_rad(90)
 				if(thiefInView):
-					var direction_to_player = (player.position - global_position).normalized()
-					var target_angle = direction_to_player.angle()
-					$VisionCone.rotation = lerp_angle($VisionCone.rotation, target_angle + deg_to_rad(90), delta * rotationSpeed)
-					pursuitTime = max(pursuitTime, 3)
+					inPursuit = true
+					guardManager.lastKnownThiefPosition = player.position
+				if(position.distance_to(player.position) < 48):
+					arrestTime += delta
+					if (arrestTime >= maxArrestTime):
+						main.gameOver = true
 				else:
-					$VisionCone.rotation = velocity.angle() + PI/2
-					pursuitTime -= delta
-					if(pursuitTime <= 0):
-						inPursuit = false
-				velocity *= 2
-				move_and_slide()
+					arrestTime = 0
+				if(position.distance_to(player.position) > 40):
+					velocity *= guardManager.runningScale
+					move_and_slide()
 		
 
 func _on_vision_cone_area_area_entered(area):
@@ -114,7 +128,6 @@ func _on_vision_cone_area_area_entered(area):
 	var targetNode = area.get_parent()
 	if(targetNode is Player && area.get_meta("isHitbox")):
 		thiefInView = true
-		player = targetNode
 
 func _on_vision_cone_area_area_exited(area):
 	#Gets the parent node of the area that was hit (parent is what actually matters)

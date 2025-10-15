@@ -9,7 +9,7 @@ var speed: int = 96
 var dashing: bool = false
 var dashCooldown: int = 10
 var timeSinceDash: float = 5
-var dashDuration: float = 0.25
+var dashDuration: float = 0.5
 var dashDestination: Vector2
 
 var targetInteractable
@@ -39,23 +39,22 @@ func _ready():
 func _physics_process(delta):
 	timeSinceDash += delta
 	if(main.timePassing):
+		#Uses Up/Left/Down/Right from Input Map to find the angle the player is moving, then update velocity and move player
+		inputAngle = Input.get_vector("Move Left", "Move Right", "Move Up", "Move Down")
+		velocity = inputAngle * speed
 		if(Input.is_action_just_pressed("Dash") && timeSinceDash > dashCooldown):
 			dashing = true
 			timeSinceDash = 0
 			dashDestination = get_global_mouse_position()
 		if(dashing):
-			inputAngle = (dashDestination - global_position).normalized()
-			velocity = inputAngle * speed * 5
-			move_and_slide()
+			velocity *= 4
 			if(timeSinceDash > dashDuration):
 				dashing = false
-		else:
-			#Uses Up/Left/Down/Right from Input Map to find the angle the player is moving, then update velocity and move player
-			inputAngle = Input.get_vector("Move Left", "Move Right", "Move Up", "Move Down")
-			velocity = inputAngle * speed
-			move_and_slide()
+		move_and_slide()
 	
 func _process(delta):
+	if(main.gameOver):
+		print("oh no");
 	if(interactableList.size() > 0):
 		targetInteractable = interactableList[0]
 		if(Input.is_action_pressed("Interact") && targetInteractable != null):
@@ -70,6 +69,7 @@ func _process(delta):
 				 !targetInteractable.stolen && maxLootListSize >= lootListSize + targetInteractable.size):
 					#Mark exhibit as stolen
 					targetInteractable.stolen = true
+					targetInteractable.stolenTonight = true
 					#Erase exhibit from list of targets
 					interactableList.erase(targetInteractable)
 					#Add exhibit to backpack

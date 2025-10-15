@@ -3,6 +3,7 @@ extends Node
 class_name Main
 
 @export var playerStartPosition: Vector2
+@onready var player = $Thief
 
 var dayNumber: int = 0
 var isDay: bool = true
@@ -13,6 +14,7 @@ var dayLength: float = 120
 var nightLength: float = 120
 var globalAwareness: float = 0
 var timesNightExtended: int = 0
+var gameOver: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

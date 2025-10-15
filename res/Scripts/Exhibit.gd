@@ -11,8 +11,10 @@ var main
 
 var Poop: CompressedTexture2D = preload("res://Sprites/Poop.png")
 
+var stolenTonight: bool = false
 var stolen: bool = false
 var priceRevealed = false
+var localIsDay
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -24,6 +26,7 @@ func _ready():
 	displaying = false;
 	inThiefRange = false;
 	interactionTime = 0;
+	localIsDay = main.isDay
 	
 	#Initialize UI elements from export values
 	$Sprite2D.texture = sprite
@@ -42,6 +45,10 @@ func _ready():
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+	if(localIsDay != main.isDay):
+		if(main.isDay && stolen):
+			stolenTonight = false
+		localIsDay = main.isDay
 	#Update steal bar and size reminder based on steal time
 	if(main.isDay):
 		$ProgressBar.value = interactionTime * 2

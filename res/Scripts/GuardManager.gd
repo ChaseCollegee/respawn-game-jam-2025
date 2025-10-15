@@ -7,23 +7,30 @@ var main
 var guardList: Array[Guard] = []
 var patrolPoints: Array[PatrolPoint] = []
 var patrolPointDistances: Array[float] = []
-var reportPoints: Array[ReportPoint] = []
+var reportPoint: ReportPoint = null
+var pursuitPoint: PursuitPoint = null
 var securityCameras: Array[SecurityCamera] = []
 
 var deploymentGap: int = 10
 var timeSinceDeployment: float = 0
 var baseSpeed: int = 30
-var baseVisionScale: float = 1.0
+var baseSweepScale: float = 1.0
 var runningScale: float = 2
 var currentSpeed: float = 30
-var currentVision: float = 1
+var currentSweepScale: float = 1
 
 var localAwareness: float = 0
 var storedGlobalAwareness: float = 0
 var totalAwareness: float = 0
 var maxAwareness: float = 200
+var lockdown: bool = false
+var thiefPositionKnown: bool = false
+var lastKnownThiefPosition: Vector2
 var awarenessPercent: float
 var awarenessSpeedScale: float = 2
+var awarenessSweepScale: float = 3
+
+var localTimesNightExtended
 
 var acceptableDistDeviation: int = 100
 var correctingSpeedScale: float = 0.25
@@ -48,7 +55,9 @@ func _ready():
 		if child is PatrolPoint:
 			patrolPoints.append(child)
 		if child is ReportPoint:
-			reportPoints.append(child)
+			reportPoint = child
+		if child is PursuitPoint:
+			pursuitPoint = child
 		if child is SecurityCamera:
 			securityCameras.append(child)
 			
@@ -93,22 +102,33 @@ func getPathDistance(path_array: Array):
 func updateAwareness():
 	totalAwareness = localAwareness + main.globalAwareness
 	awarenessPercent = min(totalAwareness / maxAwareness, 1)
+	if(awarenessPercent >= 1):
+		lockdown = true
 	currentSpeed = baseSpeed + baseSpeed * awarenessPercent * (awarenessSpeedScale - 1)
+	currentSweepScale = baseSweepScale + baseSweepScale * awarenessPercent * (awarenessSweepScale - 1)
 	for i in range(guardList.size()):
 		guardList[i].speed = currentSpeed
+		guardList[i].sweepScale = currentSweepScale
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	timeSinceDeployment += delta
+	thiefPositionKnown = false
+	if(lockdown && main.timesNightExtended != localTimesNightExtended):
+		localTimesNightExtended = main.timesNightExtended
+		thiefPositionKnown = true
 	if(main.globalAwareness != storedGlobalAwareness):
 		storedGlobalAwareness = main.globalAwareness
 		updateAwareness()
 	for i in range(guardList.size()):
+		if(guardList[i].thiefInView && guardList[i].state == 5):
+			thiefPositionKnown = true
 		match guardList[i].state:
 			0:
 				if (awarenessPercent >= float(i) / guardList.size() && timeSinceDeployment > deploymentGap):
 					guardList[i].state = 1
 					guardList[i].target = patrolPoints[0]
+					guardList[i].patrolTarget = patrolPoints[0]
 					guardList[i].pathCompleted = false
 					timeSinceDeployment = 0
 			1:
@@ -118,27 +138,45 @@ func _process(delta):
 				if(guardList[i].pathCompleted):
 					guardList[i].state = 2
 					guardList[i].target = guardList[i].target.nextPoint
+					guardList[i].patrolTarget = guardList[i].target.nextPoint
 					guardList[i].pathCompleted = false
+				if(guardList[i].inPursuit):
+					guardList[i].state = 5
+					guardList[i].previousState = 1
 			2:
 				if(guardList[i].thiefInView):
 					guardList[i].state = 4
 					guardList[i].previousState = 2
 				if(guardList[i].pathCompleted):
 					guardList[i].target = guardList[i].target.nextPoint
+					guardList[i].patrolTarget = guardList[i].target.nextPoint
 					guardList[i].pathCompleted = false
+				if(guardList[i].inPursuit):
+					guardList[i].state = 5
+					guardList[i].previousState = 2
 			3:
 				if(guardList[i].pathCompleted):
 					guardList[i].state = 0
 					guardList[i].target = patrolPoints[0]
 					guardList[i].pathCompleted = false
-					localAwareness += 25
+					localAwareness = maxAwareness
 					updateAwareness()
 			4:
 				if(!guardList[i].thiefInView):
+					localAwareness += 25
+					updateAwareness()
 					guardList[i].state = guardList[i].previousState
 				if(guardList[i].inPursuit):
 					guardList[i].state = 5
 			5:
-				if(!guardList[i].inPursuit):
+				if(!lockdown):
 					guardList[i].state = 3
-					guardList[i].target = reportPoints[i]
+					guardList[i].target = reportPoint
+				else:
+					guardList[i].target = pursuitPoint
+					if(guardList[i].pathCompleted && !guardList[i].thiefInView):
+						guardList[i].state = 1
+						guardList[i].target = guardList[i].patrolTarget
+						guardList[i].pathCompleted = false
+	if(thiefPositionKnown):
+		pursuitPoint.position = lastKnownThiefPosition
