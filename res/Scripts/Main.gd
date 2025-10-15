@@ -31,9 +31,13 @@ func endNight():
 	gracePeriod = 2.5
 	timePassed = 0
 
+	heist_plan.hide()
+
 func startDay():
 	timePassing = true
 	$Thief.position = playerStartPosition
+	
+	map.enable_map_input()
 
 func endDay():
 	timePassing = false
@@ -42,10 +46,14 @@ func endDay():
 	$Truck.position = Vector2(224, 320)
 	gracePeriod = 2.5
 	timePassed = 0
+	
+	map.disable_map_input()
 
 func startNight():
 	timePassing = true
 	$Thief.position = playerStartPosition
+
+	heist_plan.show()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

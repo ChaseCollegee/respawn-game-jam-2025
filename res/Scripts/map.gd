@@ -52,3 +52,11 @@ func draw_at_position(position: Vector2):
 	image_texture.update(image)
 	
 	emit_signal("heist_plan_updated", image_texture)
+
+
+func disable_map_input():
+	canvas_layer.visible = false
+	set_process_unhandled_input(false)
+
+func enable_map_input():
+	set_process_unhandled_input(true)
