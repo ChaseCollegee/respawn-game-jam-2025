@@ -21,6 +21,7 @@ func _ready():
 	
 	# Map and Heist Plan
 	map.heist_plan_updated.connect(_on_map_texture_updated)
+	map.disable_map_input()
 
 func endNight():
 	timePassing = false
