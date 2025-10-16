@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://6j3ljbucoxun"]
+[gd_scene load_steps=7 format=3 uid="uid://6j3ljbucoxun"]
 
 [ext_resource type="Script" path="res://Scripts/Exhibit.gd" id="1_sdedo"]
 [ext_resource type="Texture2D" uid="uid://cgclf6rmeifyt" path="res://Sprites/Exhibit Placeholder.png" id="2_yafd8"]
+[ext_resource type="Texture2D" uid="uid://51d74w4tgj6f" path="res://Sprites/Pedestal.PNG" id="2_ylyij"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g0y4j"]
 radius = 39.0
@@ -19,6 +20,10 @@ script = ExtResource("1_sdedo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_g0y4j")
+
+[node name="Pedestal" type="Sprite2D" parent="."]
+position = Vector2(0, 30)
+texture = ExtResource("2_ylyij")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
