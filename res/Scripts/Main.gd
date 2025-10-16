@@ -10,8 +10,8 @@ var isDay: bool = true
 var gracePeriod: float
 var timePassed: float
 var timePassing: bool
-var dayLength: float = 120
-var nightLength: float = 120
+var dayLength: float = 1
+var nightLength: float = 100
 var globalAwareness: float = 0
 var timesNightExtended: int = 0
 var gameOver: bool = false

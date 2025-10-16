@@ -5,14 +5,17 @@ class_name GuardManager
 var main
 
 var guardList: Array[Guard] = []
+var originalGuardPositions: Array[Vector2] = []
 var patrolPoints: Array[PatrolPoint] = []
 var patrolPointDistances: Array[float] = []
 var reportPoint: ReportPoint = null
 var pursuitPoint: PursuitPoint = null
 var securityCameras: Array[SecurityCamera] = []
+var exhibitList: Array[Exhibit] = []
+var localExhibitStolenStatus: Array[bool] = []
 
 var deploymentGap: int = 10
-var timeSinceDeployment: float = 0
+var timeSinceDeployment: float = 10
 var baseSpeed: int = 30
 var baseSweepScale: float = 1.0
 var runningScale: float = 2
@@ -31,6 +34,7 @@ var awarenessSpeedScale: float = 2
 var awarenessSweepScale: float = 3
 
 var localTimesNightExtended
+var localIsDay: bool = true
 
 var acceptableDistDeviation: int = 100
 var correctingSpeedScale: float = 0.25
@@ -52,14 +56,18 @@ func _ready():
 	for child in get_children():
 		if child is Guard:
 			guardList.append(child)
+			originalGuardPositions.append(child.position)
+		if child is SecurityCamera:
+			securityCameras.append(child)
+		if child is Exhibit:
+			exhibitList.append(child)
+			localExhibitStolenStatus.append(false)
 		if child is PatrolPoint:
 			patrolPoints.append(child)
 		if child is ReportPoint:
 			reportPoint = child
 		if child is PursuitPoint:
 			pursuitPoint = child
-		if child is SecurityCamera:
-			securityCameras.append(child)
 			
 	for i in range(patrolPoints.size()):
 		if(i < patrolPoints.size() - 1):
@@ -69,35 +77,6 @@ func _ready():
 			
 	for i in range(guardList.size()):
 		guardList[i].speed = currentSpeed
-
-	call_deferred("init_pathfinding")
-
-func init_pathfinding():
-	# Wait for the next physics frame to ensure the map is synchronized.
-	await get_tree().physics_frame
-	# Now that the map is ready, you can get the path.
-	getRouteDistance()
-	
-func getRouteDistance():
-	for i in range(patrolPoints.size()):
-		var path
-		if(i == patrolPoints.size() - 1):
-			path = NavigationServer2D.map_get_path(NavigationMap, patrolPoints[i].position, patrolPoints[0].position, false)
-		else:
-			path = NavigationServer2D.map_get_path(NavigationMap, patrolPoints[i].position, patrolPoints[i + 1].position, false)
-		patrolPointDistances.append(getPathDistance(path))
-		
-func getPathDistance(path_array: Array):
-	var total_distance = 0.0
-	if path_array.size() < 2:
-		return total_distance
-
-	for i in range(path_array.size() - 1):
-		var current_point = path_array[i]
-		var next_point = path_array[i+1]
-		total_distance += current_point.distance_to(next_point)
-
-	return total_distance
 
 func updateAwareness():
 	totalAwareness = localAwareness + main.globalAwareness
@@ -112,71 +91,86 @@ func updateAwareness():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	timeSinceDeployment += delta
-	thiefPositionKnown = false
-	if(lockdown && main.timesNightExtended != localTimesNightExtended):
-		localTimesNightExtended = main.timesNightExtended
-		thiefPositionKnown = true
-	if(main.globalAwareness != storedGlobalAwareness):
-		storedGlobalAwareness = main.globalAwareness
-		updateAwareness()
-	for i in range(guardList.size()):
-		if(guardList[i].thiefInView && guardList[i].state == 5):
+	if(main.timePassing):
+		timeSinceDeployment += delta
+		thiefPositionKnown = false
+		if(localIsDay != main.isDay):
+			localIsDay = main.isDay
+			localAwareness = 0
+			for i in range(exhibitList.size()):
+				if(exhibitList[i].stolen):
+					localAwareness += exhibitList[i].awarenessWhenStolen
+					updateAwareness()
+			for i in range(guardList.size()):
+				guardList[i].position = originalGuardPositions[i]
+				guardList[i].state = 0
+		if(lockdown && main.timesNightExtended != localTimesNightExtended):
+			localTimesNightExtended = main.timesNightExtended
 			thiefPositionKnown = true
-		match guardList[i].state:
-			0:
-				if (awarenessPercent >= float(i) / guardList.size() && timeSinceDeployment > deploymentGap):
-					guardList[i].state = 1
-					guardList[i].target = patrolPoints[0]
-					guardList[i].patrolTarget = patrolPoints[0]
-					guardList[i].pathCompleted = false
-					timeSinceDeployment = 0
-			1:
-				if(guardList[i].thiefInView):
-					guardList[i].state = 4
-					guardList[i].previousState = 1
-				if(guardList[i].pathCompleted):
-					guardList[i].state = 2
-					guardList[i].target = guardList[i].target.nextPoint
-					guardList[i].patrolTarget = guardList[i].target.nextPoint
-					guardList[i].pathCompleted = false
-				if(guardList[i].inPursuit):
-					guardList[i].state = 5
-					guardList[i].previousState = 1
-			2:
-				if(guardList[i].thiefInView):
-					guardList[i].state = 4
-					guardList[i].previousState = 2
-				if(guardList[i].pathCompleted):
-					guardList[i].target = guardList[i].target.nextPoint
-					guardList[i].patrolTarget = guardList[i].target.nextPoint
-					guardList[i].pathCompleted = false
-				if(guardList[i].inPursuit):
-					guardList[i].state = 5
-					guardList[i].previousState = 2
-			3:
-				if(guardList[i].pathCompleted):
-					guardList[i].state = 0
-					guardList[i].target = patrolPoints[0]
-					guardList[i].pathCompleted = false
-					localAwareness = maxAwareness
-					updateAwareness()
-			4:
-				if(!guardList[i].thiefInView):
-					localAwareness += 25
-					updateAwareness()
-					guardList[i].state = guardList[i].previousState
-				if(guardList[i].inPursuit):
-					guardList[i].state = 5
-			5:
-				if(!lockdown):
-					guardList[i].state = 3
-					guardList[i].target = reportPoint
-				else:
-					guardList[i].target = pursuitPoint
-					if(guardList[i].pathCompleted && !guardList[i].thiefInView):
+		if(main.globalAwareness != storedGlobalAwareness):
+			storedGlobalAwareness = main.globalAwareness
+			updateAwareness()
+		for i in range(exhibitList.size()):
+			if(exhibitList[i].stolen && localExhibitStolenStatus[i] == false):
+				localExhibitStolenStatus[i] = true
+				localAwareness += exhibitList[i].awarenessWhenStolen
+		for i in range(guardList.size()):
+			if(guardList[i].thiefInView && guardList[i].state == 5):
+				thiefPositionKnown = true
+			match guardList[i].state:
+				0:
+					if (awarenessPercent >= float(i) / guardList.size() && timeSinceDeployment > deploymentGap):
 						guardList[i].state = 1
-						guardList[i].target = guardList[i].patrolTarget
+						guardList[i].target = patrolPoints[0]
+						guardList[i].patrolTarget = patrolPoints[0]
 						guardList[i].pathCompleted = false
-	if(thiefPositionKnown):
-		pursuitPoint.position = lastKnownThiefPosition
+						timeSinceDeployment = 0
+				1:
+					if(guardList[i].thiefInView):
+						guardList[i].state = 4
+						guardList[i].previousState = 1
+					if(guardList[i].pathCompleted):
+						guardList[i].state = 2
+						guardList[i].target = guardList[i].target.nextPoint
+						guardList[i].patrolTarget = guardList[i].target.nextPoint
+						guardList[i].pathCompleted = false
+					if(guardList[i].inPursuit):
+						guardList[i].state = 5
+						guardList[i].previousState = 1
+				2:
+					if(guardList[i].thiefInView):
+						guardList[i].state = 4
+						guardList[i].previousState = 2
+					if(guardList[i].pathCompleted):
+						guardList[i].target = guardList[i].target.nextPoint
+						guardList[i].patrolTarget = guardList[i].target.nextPoint
+						guardList[i].pathCompleted = false
+					if(guardList[i].inPursuit):
+						guardList[i].state = 5
+						guardList[i].previousState = 2
+				3:
+					if(guardList[i].pathCompleted):
+						guardList[i].state = 0
+						guardList[i].target = patrolPoints[0]
+						guardList[i].pathCompleted = false
+						localAwareness = maxAwareness
+						updateAwareness()
+				4:
+					if(!guardList[i].thiefInView):
+						localAwareness += 25
+						updateAwareness()
+						guardList[i].state = guardList[i].previousState
+					if(guardList[i].inPursuit):
+						guardList[i].state = 5
+				5:
+					if(!lockdown):
+						guardList[i].state = 3
+						guardList[i].target = reportPoint
+					else:
+						guardList[i].target = pursuitPoint
+						if(guardList[i].pathCompleted && !guardList[i].thiefInView):
+							guardList[i].state = 1
+							guardList[i].target = guardList[i].patrolTarget
+							guardList[i].pathCompleted = false
+		if(thiefPositionKnown && lockdown):
+			pursuitPoint.position = lastKnownThiefPosition

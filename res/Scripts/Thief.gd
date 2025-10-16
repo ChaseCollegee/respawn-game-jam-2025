@@ -47,7 +47,7 @@ func _physics_process(delta):
 			timeSinceDash = 0
 			dashDestination = get_global_mouse_position()
 		if(dashing):
-			velocity *= 4
+			velocity *= 5
 			if(timeSinceDash > dashDuration):
 				dashing = false
 		move_and_slide()

@@ -62,32 +62,6 @@ texture = ExtResource("14_kdofy")
 position = Vector2(116, 238)
 texture = ExtResource("15_dgjmo")
 
-[node name="ExhibitContainer" type="Node2D" parent="."]
-
-[node name="Ruby" parent="ExhibitContainer" instance=ExtResource("3_cwx67")]
-position = Vector2(96, -256)
-displayName = "Ruby"
-sprite = ExtResource("4_urhey")
-price = 1000
-size = 3
-maxInteractionTime = 3.0
-
-[node name="Emerald" parent="ExhibitContainer" instance=ExtResource("3_cwx67")]
-position = Vector2(256, -288)
-displayName = "Emerald"
-sprite = ExtResource("6_r77je")
-price = 800
-size = 3
-maxInteractionTime = 3.0
-
-[node name="Sapphire" parent="ExhibitContainer" instance=ExtResource("3_cwx67")]
-position = Vector2(416, -256)
-displayName = "Sapphire"
-sprite = ExtResource("7_sbyhs")
-price = 1200
-size = 3
-maxInteractionTime = 3.0
-
 [node name="DoorContainer" type="Node2D" parent="."]
 
 [node name="Door" parent="DoorContainer" instance=ExtResource("16_fnx86")]
@@ -103,20 +77,6 @@ isVertical = true
 
 [node name="Door4" parent="DoorContainer" instance=ExtResource("16_fnx86")]
 position = Vector2(256, -944)
-
-[node name="Door5" parent="DoorContainer" instance=ExtResource("16_fnx86")]
-position = Vector2(-48, -1296)
-isMini = true
-clearance = 1
-
-[node name="Door6" parent="DoorContainer" instance=ExtResource("16_fnx86")]
-position = Vector2(256, -1392)
-clearance = 1
-
-[node name="Door7" parent="DoorContainer" instance=ExtResource("16_fnx86")]
-position = Vector2(560, -1296)
-isMini = true
-clearance = 1
 
 [node name="GuardManager" parent="." instance=ExtResource("16_druow")]
 
@@ -152,6 +112,33 @@ position = Vector2(304, -688)
 
 [node name="PursuitPoint" parent="GuardManager" instance=ExtResource("19_huojg")]
 position = Vector2(216, -768)
+
+[node name="Ruby" parent="GuardManager" instance=ExtResource("3_cwx67")]
+position = Vector2(96, -256)
+displayName = "Ruby"
+sprite = ExtResource("4_urhey")
+price = 1000
+size = 3
+awarenessWhenStolen = 25
+maxInteractionTime = 3.0
+
+[node name="Emerald" parent="GuardManager" instance=ExtResource("3_cwx67")]
+position = Vector2(256, -288)
+displayName = "Emerald"
+sprite = ExtResource("6_r77je")
+price = 800
+size = 3
+awarenessWhenStolen = 25
+maxInteractionTime = 3.0
+
+[node name="Sapphire" parent="GuardManager" instance=ExtResource("3_cwx67")]
+position = Vector2(416, -256)
+displayName = "Sapphire"
+sprite = ExtResource("7_sbyhs")
+price = 1200
+size = 3
+awarenessWhenStolen = 25
+maxInteractionTime = 3.0
 
 [node name="Truck" parent="." instance=ExtResource("9_lirmi")]
 position = Vector2(224, 640)

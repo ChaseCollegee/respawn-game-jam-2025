@@ -42,12 +42,19 @@ func _process(delta):
 	player = main.player
 	$DetectionBar.value = detectionTime
 	$ArrestBar.value = arrestTime
-	if(inPursuit):
-		$VisionCone/CollisionPolygon2D2.color = Color(150, 0, 0)
-	elif(thiefInView):
-		$VisionCone/CollisionPolygon2D2.color = Color(120, 120, 0)
-	else:
-		$VisionCone/CollisionPolygon2D2.color = Color(0, 150, 0)
+	match state:
+		0:
+			pass
+		1:
+			$VisionCone/CollisionPolygon2D2.color = Color(0, 150, 0)
+		2:
+			$VisionCone/CollisionPolygon2D2.color = Color(0, 150, 0)
+		3:
+			$VisionCone/CollisionPolygon2D2.color = Color(0, 150, 0)
+		4:
+			$VisionCone/CollisionPolygon2D2.color = Color(120, 120, 0)
+		5:
+			$VisionCone/CollisionPolygon2D2.color = Color(150, 0, 0)
 	if(detectionTime > 0 && !inPursuit):
 		if(guardManager.lockdown):
 			$DetectionBar.max_value = lockdownDetectionTime
@@ -65,6 +72,7 @@ func _process(delta):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
 	if(main.timePassing):
+		maxDetectionTime = 1
 		$VisionCone.visible = true
 		inPursuit = false
 		currentPosition = global_position

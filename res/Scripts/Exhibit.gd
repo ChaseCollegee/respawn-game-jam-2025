@@ -3,16 +3,18 @@ extends Interactable
 class_name Exhibit
 
 var main
+var guardManager
 
 @export var displayName: String
 @export var sprite: Texture
 @export var price: int
 @export var size: int
+@export var awarenessWhenStolen: int
 
 var Poop: CompressedTexture2D = preload("res://Sprites/Poop.png")
 
-var stolenTonight: bool = false
 var stolen: bool = false
+var stolenTonight: bool = false
 var priceRevealed = false
 var localIsDay
 
@@ -20,6 +22,8 @@ var localIsDay
 func _ready():
 	var parent = get_parent()
 	while(!parent is Main):
+		if(parent is GuardManager):
+			guardManager = parent
 		parent = parent.get_parent()
 	main = parent
 	
@@ -49,6 +53,7 @@ func _process(_delta):
 		if(main.isDay && stolen):
 			stolenTonight = false
 		localIsDay = main.isDay
+	
 	#Update steal bar and size reminder based on steal time
 	if(main.isDay):
 		$ProgressBar.value = interactionTime * 2
