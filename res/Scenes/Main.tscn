@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://0dsa27aj1u4h" path="res://Scenes/ReportPoint.tscn" id="18_fudf0"]
 [ext_resource type="PackedScene" uid="uid://cul27dsrp468i" path="res://Scenes/PursuitPoint.tscn" id="19_huojg"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Main" type="Node2D"]
 script = ExtResource("1_dpira")
 playerStartPosition = Vector2(256, 240)
 

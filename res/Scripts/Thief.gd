@@ -3,6 +3,8 @@ extends CharacterBody2D
 class_name Player
 
 var main
+@export var maxLootListSize: int
+@export var visionScale: float
 
 var inputAngle: Vector2
 var speed: int = 96
@@ -16,7 +18,6 @@ var targetInteractable
 var interactableList = []
 var lootList: Array[Exhibit] = []
 var lootListSize: int
-var maxLootListSize: int
 
 var stashList: Array[Exhibit] = []
 var moneyEarned: int = 0
@@ -25,6 +26,7 @@ var localIsDay: bool
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	$PointLight2D.texture_scale *= visionScale
 	var parent = get_parent()
 	while(!parent is Main):
 		parent = parent.get_parent()
@@ -32,7 +34,6 @@ func _ready():
 	
 	#Initializing inventory
 	lootListSize = 0
-	maxLootListSize = 6
 	$UI.updateInventory()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
