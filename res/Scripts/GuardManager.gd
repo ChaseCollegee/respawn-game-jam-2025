@@ -3,6 +3,7 @@ extends Node2D
 class_name GuardManager
 
 var main
+var player
 
 var guardList: Array[Guard] = []
 var originalGuardPositions: Array[Vector2] = []
@@ -91,6 +92,8 @@ func updateAwareness():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if(player == null):
+		player = main.player
 	if(main.timePassing):
 		timeSinceDeployment += delta
 		thiefPositionKnown = false
@@ -104,9 +107,11 @@ func _process(delta):
 			for i in range(guardList.size()):
 				guardList[i].position = originalGuardPositions[i]
 				guardList[i].state = 0
-		if(lockdown && main.timesNightExtended != localTimesNightExtended):
+		if(main.timesNightExtended != localTimesNightExtended):
 			localTimesNightExtended = main.timesNightExtended
-			thiefPositionKnown = true
+			if(lockdown):
+				lastKnownThiefPosition = player.position
+				thiefPositionKnown = true
 		if(main.globalAwareness != storedGlobalAwareness):
 			storedGlobalAwareness = main.globalAwareness
 			updateAwareness()
@@ -114,9 +119,15 @@ func _process(delta):
 			if(exhibitList[i].stolen && localExhibitStolenStatus[i] == false):
 				localExhibitStolenStatus[i] = true
 				localAwareness += exhibitList[i].awarenessWhenStolen
+		for i in range(securityCameras.size()):
+			if(securityCameras[i].thiefInView && securityCameras[i].alerted):
+				localAwareness = maxAwareness
+				updateAwareness()
+				thiefPositionKnown = true
 		for i in range(guardList.size()):
 			if(guardList[i].thiefInView && guardList[i].state == 5):
 				thiefPositionKnown = true
+		for i in range(guardList.size()):
 			match guardList[i].state:
 				0:
 					if (awarenessPercent >= float(i) / guardList.size() && timeSinceDeployment > deploymentGap):
@@ -134,10 +145,14 @@ func _process(delta):
 						guardList[i].target = guardList[i].target.nextPoint
 						guardList[i].patrolTarget = guardList[i].target.nextPoint
 						guardList[i].pathCompleted = false
-					if(guardList[i].inPursuit):
+					if(thiefPositionKnown):
 						guardList[i].state = 5
 						guardList[i].previousState = 1
 				2:
+					guardList[i].speed = currentSpeed
+					for j in range(guardList.size()):
+						if (i > j && guardList[j].state == 2 && guardList[i].position.distance_to(guardList[j].position) < 300):
+							guardList[i].speed *= 0.25
 					if(guardList[i].thiefInView):
 						guardList[i].state = 4
 						guardList[i].previousState = 2
@@ -145,7 +160,7 @@ func _process(delta):
 						guardList[i].target = guardList[i].target.nextPoint
 						guardList[i].patrolTarget = guardList[i].target.nextPoint
 						guardList[i].pathCompleted = false
-					if(guardList[i].inPursuit):
+					if(thiefPositionKnown):
 						guardList[i].state = 5
 						guardList[i].previousState = 2
 				3:
@@ -157,18 +172,24 @@ func _process(delta):
 						updateAwareness()
 				4:
 					if(!guardList[i].thiefInView):
+						guardList[i].detectionTime = 0
 						localAwareness += 25
 						updateAwareness()
 						guardList[i].state = guardList[i].previousState
-					if(guardList[i].inPursuit):
+					else:
+						guardList[i].detectionTime += delta
+					if(guardList[i].detectionTime >= guardList[i].maxDetectionTime):
+						guardList[i].detectionTime = 0
 						guardList[i].state = 5
 				5:
+					if(guardList[i].thiefInView):
+						guardList[i].pursuitTime = 1.0
 					if(!lockdown):
 						guardList[i].state = 3
 						guardList[i].target = reportPoint
 					else:
 						guardList[i].target = pursuitPoint
-						if(guardList[i].pathCompleted && !guardList[i].thiefInView):
+						if(guardList[i].pathCompleted && !guardList[i].thiefInView && guardList[i].position.distance_to(player.position) > 48):
 							guardList[i].state = 1
 							guardList[i].target = guardList[i].patrolTarget
 							guardList[i].pathCompleted = false

@@ -10,8 +10,8 @@ var isDay: bool = true
 var gracePeriod: float
 var timePassed: float
 var timePassing: bool
-@export var dayLength: float = 1
-@export var nightLength: float = 100
+@export var dayLength: float = 20
+@export var nightLength: float = 20
 var globalAwareness: float = 0
 var timesNightExtended: int = 0
 var gameOver: bool = false
@@ -26,7 +26,7 @@ func endNight():
 	globalAwareness = 0
 	isDay = true
 	dayNumber += 1
-	$Truck.position = Vector2(224, 640)
+	$Truck.visible = false
 	gracePeriod = 2.5
 	timePassed = 0
 
@@ -38,7 +38,7 @@ func endDay():
 	timePassing = false
 	
 	isDay = false
-	$Truck.position = Vector2(224, 320)
+	$Truck.visible = true
 	gracePeriod = 2.5
 	timePassed = 0
 

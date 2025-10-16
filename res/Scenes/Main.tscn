@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://lp0o2esqqmux"]
+[gd_scene load_steps=23 format=4 uid="uid://lp0o2esqqmux"]
 
 [ext_resource type="Script" path="res://Scripts/Main.gd" id="1_dpira"]
 [ext_resource type="Script" path="res://Scripts/CanvasModulate.gd" id="1_mhxap"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dnrriijueukeu" path="res://Scenes/Guard.tscn" id="17_wjwso"]
 [ext_resource type="PackedScene" uid="uid://0dsa27aj1u4h" path="res://Scenes/ReportPoint.tscn" id="18_fudf0"]
 [ext_resource type="PackedScene" uid="uid://cul27dsrp468i" path="res://Scenes/PursuitPoint.tscn" id="19_huojg"]
+[ext_resource type="PackedScene" uid="uid://bxlchfncb6v7v" path="res://Scenes/WallCamera.tscn" id="20_qnbmj"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_dpira")
@@ -139,6 +140,13 @@ price = 1200
 size = 3
 awarenessWhenStolen = 25
 maxInteractionTime = 3.0
+
+[node name="WallCamera" parent="GuardManager" instance=ExtResource("20_qnbmj")]
+position = Vector2(-16, -112)
+
+[node name="WallCamera2" parent="GuardManager" instance=ExtResource("20_qnbmj")]
+position = Vector2(528, -112)
+broken = true
 
 [node name="Truck" parent="." instance=ExtResource("9_lirmi")]
 position = Vector2(224, 640)

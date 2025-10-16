@@ -23,6 +23,7 @@ bg_color = Color(0, 0, 0, 1)
 bg_color = Color(1, 0, 0, 1)
 
 [node name="Guard" type="CharacterBody2D"]
+collision_mask = 0
 script = ExtResource("1_ikw75")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
@@ -33,7 +34,6 @@ texture = ExtResource("1_x01dg")
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_3t5wm")
-disabled = true
 
 [node name="Hitbox" type="Area2D" parent="."]
 

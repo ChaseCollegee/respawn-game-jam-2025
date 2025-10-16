@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://br6yn167m1rf2"]
+[gd_scene load_steps=10 format=3 uid="uid://br6yn167m1rf2"]
 
 [ext_resource type="Texture2D" uid="uid://byynpi0mwj7bc" path="res://Sprites/Backpack.png" id="1_0kmkw"]
 [ext_resource type="Script" path="res://Scripts/UI.gd" id="1_37w1o"]
 [ext_resource type="Texture2D" uid="uid://sxubaskgcbsj" path="res://Sprites/Available Slot.png" id="2_2fqgk"]
+[ext_resource type="Texture2D" uid="uid://cr5h8ggca0gik" path="res://Sprites/Alarm-1.png.png" id="4_h8lrf"]
 [ext_resource type="Texture2D" uid="uid://dy41302fx52av" path="res://Sprites/Day Clock.png" id="4_m872u"]
 [ext_resource type="Texture2D" uid="uid://k6bxo15vpkef" path="res://Sprites/Clock Hand.png" id="5_px516"]
 [ext_resource type="Texture2D" uid="uid://c7vpnwodhxn62" path="res://Sprites/Thief.png" id="6_8ykot"]
@@ -127,6 +128,10 @@ position = Vector2(180, 0)
 texture_filter = 1
 position = Vector2(220, 0)
 
+[node name="Alarm" type="Sprite2D" parent="."]
+position = Vector2(-420, -244)
+texture = ExtResource("4_h8lrf")
+
 [node name="Clock" type="Sprite2D" parent="."]
 position = Vector2(-476, -220)
 texture = ExtResource("4_m872u")
@@ -137,9 +142,9 @@ texture = ExtResource("5_px516")
 
 [node name="TransitionScreen" type="TextureRect" parent="."]
 offset_left = -512.0
-offset_top = -316.0
+offset_top = -315.0
 offset_right = 512.0
-offset_bottom = 316.0
+offset_bottom = 317.0
 texture = ExtResource("6_8ykot")
 script = ExtResource("7_orfr0")
 
