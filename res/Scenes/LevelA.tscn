@@ -468,21 +468,26 @@ position = Vector2(-720, 72)
 
 [node name="Door" parent="DoorContainer" instance=ExtResource("10_u4ocl")]
 position = Vector2(-1072, 784)
+isMini = true
 isVertical = true
 
 [node name="Door2" parent="DoorContainer" instance=ExtResource("10_u4ocl")]
 position = Vector2(-1168, 272)
+isMini = true
 isVertical = true
 
 [node name="Door3" parent="DoorContainer" instance=ExtResource("10_u4ocl")]
 position = Vector2(-1008, 112)
+isMini = true
 
 [node name="Door4" parent="DoorContainer" instance=ExtResource("10_u4ocl")]
 position = Vector2(-944, 784)
+isMini = true
 isVertical = true
 
 [node name="Door5" parent="DoorContainer" instance=ExtResource("10_u4ocl")]
 position = Vector2(-848, 272)
+isMini = true
 isVertical = true
 
 [node name="Truck" parent="." instance=ExtResource("10_8upas")]
