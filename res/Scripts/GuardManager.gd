@@ -26,7 +26,7 @@ var currentSweepScale: float = 1
 var localAwareness: float = 0
 var storedGlobalAwareness: float = 0
 var totalAwareness: float = 0
-var maxAwareness: float = 200
+var maxAwareness: float = 600
 var lockdown: bool = false
 var thiefPositionKnown: bool = false
 var lastKnownThiefPosition: Vector2
@@ -84,6 +84,8 @@ func updateAwareness():
 	awarenessPercent = min(totalAwareness / maxAwareness, 1)
 	if(awarenessPercent >= 1):
 		lockdown = true
+	else:
+		lockdown = false
 	currentSpeed = baseSpeed + baseSpeed * awarenessPercent * (awarenessSpeedScale - 1)
 	currentSweepScale = baseSweepScale + baseSweepScale * awarenessPercent * (awarenessSweepScale - 1)
 	for i in range(guardList.size()):

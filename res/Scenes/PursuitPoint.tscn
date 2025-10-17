@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cul27dsrp468i"]
 
 [ext_resource type="Script" path="res://Scripts/PursuitPoint.gd" id="1_j2v82"]
-[ext_resource type="Texture2D" uid="uid://b877gvy242ley" path="res://Sprites/Pursuit Point.png" id="2_nbcfp"]
+[ext_resource type="Texture2D" uid="uid://b877gvy242ley" path="res://Sprites/Legacy/Pursuit Point.png" id="2_nbcfp"]
 
 [node name="PursuitPoint" type="Node2D"]
 script = ExtResource("1_j2v82")
