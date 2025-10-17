@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dktenulln0klq"]
+
+[node name="HeistPlan" type="Sprite2D"]
+position = Vector2(260, 0)
+scale = Vector2(25, 20)

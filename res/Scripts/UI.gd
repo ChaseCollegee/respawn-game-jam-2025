@@ -12,6 +12,9 @@ var AvailableSlot: CompressedTexture2D = preload("res://Sprites/Legacy/Available
 var EmptySlot: CompressedTexture2D = preload("res://Sprites/Legacy/Empty Slot.png")
 
 var localIsDay: bool
+var alarmThreshold: float
+var onDuration = 0.5
+var offDuration = 0.5
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -20,12 +23,17 @@ func _ready():
 	while(!parent is Main):
 		parent = parent.get_parent()
 	main = parent
+	alarmThreshold = main.nightLength * 0.875
 	localIsDay = main.isDay
 	inventoryList = [$Backpack/Slot1, $Backpack/Slot2, $Backpack/Slot3, $Backpack/Slot4, $Backpack/Slot5, $Backpack/Slot6, $Backpack/Slot7, $Backpack/Slot8, $Backpack/Slot9, $Backpack/Slot10, $Backpack/Slot11, $Backpack/Slot12]
 	itemList = [$Backpack/Item1, $Backpack/Item2, $Backpack/Item3, $Backpack/Item4, $Backpack/Item5, $Backpack/Item6, $Backpack/Item7, $Backpack/Item8, $Backpack/Item9, $Backpack/Item10, $Backpack/Item11, $Backpack/Item12]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if(main.timePassed >= alarmThreshold && !main.isDay && fmod(main.timePassed, onDuration + offDuration) >= onDuration):
+		$Alarm.visible = true
+	else:
+		$Alarm.visible = false
 	if(localIsDay != main.isDay):
 		localIsDay = main.isDay
 		updateClock()

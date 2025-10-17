@@ -24,7 +24,7 @@ var detectionTime: float = 0
 var maxDetectionTime: float = 1
 var lockdownDetectionTime: float = 0.5
 var inPursuit: bool = false
-var thiefInRange: bool = false
+var pursuitTime: float = 1.0
 var arrestTime: float = 0
 var maxArrestTime: float = 5
 
@@ -55,7 +55,7 @@ func _process(delta):
 			$VisionCone/CollisionPolygon2D2.color = Color(120, 120, 0)
 		5:
 			$VisionCone/CollisionPolygon2D2.color = Color(150, 0, 0)
-	if(detectionTime > 0 && !inPursuit):
+	if(detectionTime > 0 && state != 5):
 		if(guardManager.lockdown):
 			$DetectionBar.max_value = lockdownDetectionTime
 		else:
@@ -73,8 +73,9 @@ func _process(delta):
 func _physics_process(delta):
 	if(main.timePassing):
 		maxDetectionTime = 1
+		if(guardManager.lockdown):
+			maxDetectionTime = lockdownDetectionTime
 		$VisionCone.visible = true
-		inPursuit = false
 		currentPosition = global_position
 		if target != null:
 			navigationAgent2D.target_position = target.global_position
@@ -83,17 +84,6 @@ func _physics_process(delta):
 		else:
 			var nextPathPosition = navigationAgent2D.get_next_path_position()
 			velocity = currentPosition.direction_to(nextPathPosition) * speed
-		if(guardManager.lockdown && guardManager.thiefPositionKnown):
-			inPursuit = true
-		if(thiefInView):
-			detectionTime += delta
-			if(guardManager.lockdown):
-				maxDetectionTime = lockdownDetectionTime
-			if(detectionTime >= maxDetectionTime):
-				detectionTime = 0
-				inPursuit = true
-		else:
-			detectionTime = max(detectionTime - delta, 0)
 		match state:
 			0:
 				$VisionCone.visible = false
@@ -134,7 +124,7 @@ func _physics_process(delta):
 func _on_vision_cone_area_area_entered(area):
 	#Gets the parent node of the area that was hit (parent is what actually matters)
 	var targetNode = area.get_parent()
-	if(targetNode is Player && area.get_meta("isHitbox")):
+	if(targetNode is Player && area.get_meta("isHitbox") && !main.isDay):
 		thiefInView = true
 
 func _on_vision_cone_area_area_exited(area):
