@@ -7,8 +7,8 @@ var doorSprite: int = 0
 @export var isVertical: bool
 @export var clearance: int
 
-var doorSprites: Array[Texture] = [preload("res://Sprites/Doors/Guard Door H.png"), preload("res://Sprites/Doors/Guard Door V.png"), preload("res://Sprites/Doors/Mini Guard Door H.png"), preload("res://Sprites/Doors/Mini Guard Door V.png"),
-preload("res://Sprites/Doors/Aqua Door H.png"), preload("res://Sprites/Doors/Aqua Door V.png"), preload("res://Sprites/Doors/Mini Aqua Door H.png"), preload("res://Sprites/Doors/Mini Aqua Door V.png")]
+var doorSprites: Array[Texture] = [preload("res://Sprites/Legacy/Doors/Guard Door H.png"), preload("res://Sprites/Legacy/Doors/Guard Door V.png"), preload("res://Sprites/Legacy/Doors/Mini Guard Door H.png"), preload("res://Sprites/Legacy/Doors/Mini Guard Door V.png"),
+preload("res://Sprites/Legacy/Doors/Aqua Door H.png"), preload("res://Sprites/Legacy/Doors/Aqua Door V.png"), preload("res://Sprites/Legacy/Doors/Mini Aqua Door H.png"), preload("res://Sprites/Legacy/Doors/Mini Aqua Door V.png")]
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
