@@ -168,7 +168,7 @@ offset_top = 100.0
 offset_right = 608.0
 offset_bottom = 140.0
 bbcode_enabled = true
-text = "[center]Lunar Larceny"
+text = "[center]Badger Museum Heist"
 
 [node name="MoneyCounter" type="RichTextLabel" parent="TransitionScreen"]
 layout_mode = 0

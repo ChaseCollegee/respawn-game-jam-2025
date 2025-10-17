@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cvvou5peyexw2"]
 
 [ext_resource type="Script" path="res://Scripts/PatrolPoint.gd" id="1_vji6k"]
-[ext_resource type="Texture2D" uid="uid://b6unt3tj7nv16" path="res://Sprites/Patrol Point.png" id="2_sdk74"]
+[ext_resource type="Texture2D" uid="uid://b6unt3tj7nv16" path="res://Sprites/Legacy/Patrol Point.png" id="2_sdk74"]
 
 [node name="PatrolPoint" type="Node2D"]
 script = ExtResource("1_vji6k")

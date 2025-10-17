@@ -1,11 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://bgqptoihac2ja"]
 
 [ext_resource type="Script" path="res://Scripts/Thief.gd" id="1_ames4"]
-[ext_resource type="Texture2D" uid="uid://c7vpnwodhxn62" path="res://Sprites/Legacy/Thief.png" id="1_qlam7"]
 [ext_resource type="PackedScene" uid="uid://br6yn167m1rf2" path="res://Scenes/UI.tscn" id="2_12r7j"]
 [ext_resource type="Texture2D" uid="uid://ca4vjpe5ex4bd" path="res://Sprites/Legacy/Light.png" id="2_wdbrr"]
 [ext_resource type="SpriteFrames" uid="uid://y6mvsy6hasma" path="res://Resources/ThiefSpriteFrames.tres" id="3_jad8a"]
-
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t5l63"]
 size = Vector2(15.75, 26.1875)

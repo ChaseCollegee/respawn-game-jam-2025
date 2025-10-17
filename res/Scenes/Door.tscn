@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c6xk6qcnyc2gg"]
 
 [ext_resource type="Script" path="res://Scripts/DoorClass.gd" id="1_0lsb2"]
-[ext_resource type="Texture2D" uid="uid://c4c2mhn0wxm4t" path="res://Sprites/Empty Slot.png" id="2_5u047"]
+[ext_resource type="Texture2D" uid="uid://c4c2mhn0wxm4t" path="res://Sprites/Legacy/Empty Slot.png" id="2_5u047"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1fea"]
 size = Vector2(32, 32)

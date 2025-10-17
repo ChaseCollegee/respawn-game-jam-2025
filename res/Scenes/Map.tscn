@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://byp6c3te4qncy"]
+[gd_scene load_steps=3 format=3 uid="uid://bj3urhudlthey"]
 
 [ext_resource type="Texture2D" uid="uid://lijwwlsumi28" path="res://Sprites/새 프로젝트 (1).png" id="1_ciyuf"]
 [ext_resource type="Script" path="res://Scripts/map.gd" id="1_sw3d1"]
