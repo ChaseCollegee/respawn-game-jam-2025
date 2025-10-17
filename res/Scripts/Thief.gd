@@ -11,7 +11,7 @@ var speed: int = 96
 var dashing: bool = false
 var dashCooldown: int = 10
 var timeSinceDash: float = 5
-var dashDuration: float = 0.5
+var dashDuration: float = 1.5
 var dashDestination: Vector2
 
 var targetInteractable
@@ -48,7 +48,7 @@ func _physics_process(delta):
 			timeSinceDash = 0
 			dashDestination = get_global_mouse_position()
 		if(dashing):
-			velocity *= 5
+			velocity *= 3
 			if(timeSinceDash > dashDuration):
 				dashing = false
 		if(velocity.x > 0):

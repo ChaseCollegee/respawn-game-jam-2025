@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://lp0o2esqqmux"]
+[gd_scene load_steps=23 format=4 uid="uid://lp0o2esqqmux"]
 
 [ext_resource type="Script" path="res://Scripts/Main.gd" id="1_dpira"]
 [ext_resource type="Script" path="res://Scripts/CanvasModulate.gd" id="1_mhxap"]

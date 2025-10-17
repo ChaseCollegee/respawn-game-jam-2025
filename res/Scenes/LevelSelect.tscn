@@ -26,11 +26,12 @@ theme_override_constants/separation = 22
 
 [node name="Level1Button" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-text = "Level 1"
+text = "Tutorial"
 
 [node name="Level2Button" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-text = "Level 2"
+text = "The Heist
+"
 
 [node name="TitleMenu" type="Sprite2D" parent="."]
 position = Vector2(519, 43)
