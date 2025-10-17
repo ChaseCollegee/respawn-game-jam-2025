@@ -6,6 +6,9 @@ signal heist_plan_updated(texture: ImageTexture)
 @onready var canvas_layer = $CanvasLayer
 @onready var draw_canvas = $CanvasLayer/PlayerDrawn
 
+#@export var backgroudMap: Texture2D
+#@onready var background = $CanvasLayer/Background
+
 var image: Image
 var image_texture: ImageTexture
 var is_drawing = false
@@ -14,6 +17,7 @@ var brush_size = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	canvas_layer.hide()
 	
 	var canvas_size = draw_canvas.size
