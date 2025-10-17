@@ -6,10 +6,10 @@ var main
 var inventoryList
 var itemList
 
-var DayClock: CompressedTexture2D = preload("res://Sprites/Day Clock.png")
-var NightClock: CompressedTexture2D = preload("res://Sprites/Night Clock.png")
-var AvailableSlot: CompressedTexture2D = preload("res://Sprites/Available Slot.png")
-var EmptySlot: CompressedTexture2D = preload("res://Sprites/Empty Slot.png")
+var DayClock: CompressedTexture2D = preload("res://Sprites/Legacy/Day Clock.png")
+var NightClock: CompressedTexture2D = preload("res://Sprites/Legacy/Night Clock.png")
+var AvailableSlot: CompressedTexture2D = preload("res://Sprites/Legacy/Available Slot.png")
+var EmptySlot: CompressedTexture2D = preload("res://Sprites/Legacy/Empty Slot.png")
 
 var localIsDay: bool
 
