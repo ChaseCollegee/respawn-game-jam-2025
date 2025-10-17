@@ -5,8 +5,8 @@
 [ext_resource type="TileSet" uid="uid://dpmhp41l2wbei" path="res://Resources/Tileset.tres" id="3_ent0y"]
 [ext_resource type="TileSet" uid="uid://b3gd2hquww18y" path="res://Resources/PrototypeTileset.tres" id="3_l1l1l"]
 [ext_resource type="PackedScene" uid="uid://dag0bckekreoy" path="res://Scenes/HeistPlan.tscn" id="4_82tem"]
-[ext_resource type="Script" path="res://Scenes/extra_sprites.gd" id="5_v2thm"]
-[ext_resource type="Script" path="res://Scenes/extra_sprites_2.gd" id="6_smexn"]
+[ext_resource type="Script" path="res://Scripts/extra_sprites.gd" id="5_v2thm"]
+[ext_resource type="Script" path="res://Scripts/extra_sprites_2.gd" id="6_smexn"]
 [ext_resource type="PackedScene" uid="uid://c6xk6qcnyc2gg" path="res://Scenes/Door.tscn" id="11_nhvxa"]
 [ext_resource type="PackedScene" uid="uid://okxdlpd0uuf0" path="res://Scenes/GuardManager.tscn" id="12_y25yl"]
 [ext_resource type="PackedScene" uid="uid://cvvou5peyexw2" path="res://Scenes/PatrolPoint.tscn" id="13_101xv"]
@@ -67,6 +67,14 @@ offset_left = 552.0
 offset_top = -120.0
 offset_right = 808.0
 text = "The camera can spot you easily. Should plan to avoid them during the heist..."
+
+[node name="RichTextLabel9" type="RichTextLabel" parent="ExtraSprites"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 753.0
+offset_top = 35.0
+offset_right = 899.0
+offset_bottom = 155.0
+text = "This camera is broken, but it will look like a normal one at night!"
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="ExtraSprites"]
 modulate = Color(0, 0, 1, 1)
@@ -277,7 +285,12 @@ maxInteractionTime = 3.0
 
 [node name="WallCamera" parent="GuardManager" instance=ExtResource("14_lxudb")]
 position = Vector2(720, -112)
-rotation = 3.15597
+Rotation = 180
+
+[node name="WallCamera2" parent="GuardManager" instance=ExtResource("14_lxudb")]
+position = Vector2(944, 80)
+Rotation = 270
+broken = true
 
 [node name="Truck" parent="." instance=ExtResource("19_72rio")]
 position = Vector2(532, 674)
