@@ -3,27 +3,34 @@ extends Interactable
 class_name Exhibit
 
 var main
+var guardManager
 
 @export var displayName: String
 @export var sprite: Texture
 @export var price: int
 @export var size: int
+@export var awarenessWhenStolen: int
 
 var Poop: CompressedTexture2D = preload("res://Sprites/Poop.png")
 
 var stolen: bool = false
+var stolenTonight: bool = false
 var priceRevealed = false
+var localIsDay
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	var parent = get_parent()
 	while(!parent is Main):
+		if(parent is GuardManager):
+			guardManager = parent
 		parent = parent.get_parent()
 	main = parent
 	
 	displaying = false;
 	inThiefRange = false;
 	interactionTime = 0;
+	localIsDay = main.isDay
 	
 	#Initialize UI elements from export values
 	$Sprite2D.texture = sprite
@@ -42,6 +49,11 @@ func _ready():
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+	if(localIsDay != main.isDay):
+		if(main.isDay && stolen):
+			stolenTonight = false
+		localIsDay = main.isDay
+	
 	#Update steal bar and size reminder based on steal time
 	if(main.isDay):
 		$ProgressBar.value = interactionTime * 2

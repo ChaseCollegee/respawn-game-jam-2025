@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://Scripts/Escape.gd" id="4_d30p3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6vovq"]
-radius = 21.095
+radius = 27.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xaql"]
 bg_color = Color(0, 0, 0, 1)
@@ -14,7 +14,7 @@ bg_color = Color(0, 0, 0, 1)
 bg_color = Color(0.215686, 0.588235, 0.215686, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1j3tm"]
-radius = 14.0
+radius = 20.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0aldc"]
 bg_color = Color(0, 0, 0, 1)

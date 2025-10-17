@@ -3,6 +3,8 @@ extends Node
 class_name Main
 
 @export var playerStartPosition: Vector2
+@onready var player = $Thief
+
 # Map and Heist Plan
 @onready var map = $Map
 @onready var heist_plan = $HeistPlan
@@ -12,8 +14,11 @@ var isDay: bool = true
 var gracePeriod: float
 var timePassed: float
 var timePassing: bool
-var dayLength: float = 30
-var nightLength: float = 60
+@export var dayLength: float = 20
+@export var nightLength: float = 20
+var globalAwareness: float = 0
+var timesNightExtended: int = 0
+var gameOver: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -26,9 +31,10 @@ func _ready():
 func endNight():
 	timePassing = false
 	
+	globalAwareness = 0
 	isDay = true
 	dayNumber += 1
-	$Truck.position = Vector2(224, 640)
+	$Truck.visible = false
 	gracePeriod = 2.5
 	timePassed = 0
 
@@ -44,7 +50,7 @@ func endDay():
 	timePassing = false
 	
 	isDay = false
-	$Truck.position = Vector2(224, 320)
+	$Truck.visible = true
 	gracePeriod = 2.5
 	timePassed = 0
 	
@@ -66,7 +72,8 @@ func _process(delta):
 		endDay()
 	elif(!isDay && timePassed >= nightLength):
 		timePassed = nightLength * 0.75
-		#Increase guard hostility/awareness when implemented
+		timesNightExtended += 1
+		globalAwareness += 20 * timesNightExtended
 
 # Map and Heist Plan
 func _on_map_texture_updated(new_texture: ImageTexture):

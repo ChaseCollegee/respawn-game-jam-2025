@@ -9,10 +9,12 @@
 size = Vector2(24, 24)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_62cn7"]
-radius = 37.0
+radius = 17.0294
 
 [node name="Thief" type="CharacterBody2D"]
 script = ExtResource("1_ames4")
+maxLootListSize = 6
+visionScale = 1.0
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
 blend_mode = 2
@@ -31,11 +33,13 @@ texture = ExtResource("1_qlam7")
 shape = SubResource("RectangleShape2D_t5l63")
 
 [node name="Hitbox" type="Area2D" parent="."]
+metadata/isHitbox = true
 
 [node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
 shape = SubResource("RectangleShape2D_t5l63")
 
 [node name="InteractionRange" type="Area2D" parent="."]
+metadata/isHitbox = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionRange"]
 shape = SubResource("CircleShape2D_62cn7")
