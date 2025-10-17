@@ -51,11 +51,21 @@ func _physics_process(delta):
 			velocity *= 5
 			if(timeSinceDash > dashDuration):
 				dashing = false
+		if(velocity.x > 0):
+			$Sprite2D.play("Right")
+		elif(velocity.x < 0):
+			$Sprite2D.play("Left")
+		elif(velocity.y < 0):
+			$Sprite2D.play("Up")
+		elif(velocity.y > 0):
+			$Sprite2D.play("Down")
+		else:
+			$Sprite2D.play("Idle")
 		move_and_slide()
 	
 func _process(delta):
 	if(main.gameOver):
-		print("oh no");
+		main.endNight()
 	if(interactableList.size() > 0):
 		targetInteractable = interactableList[0]
 		if(Input.is_action_pressed("Interact") && targetInteractable != null):

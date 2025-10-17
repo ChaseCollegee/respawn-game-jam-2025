@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://br6yn167m1rf2"]
+[gd_scene load_steps=11 format=3 uid="uid://br6yn167m1rf2"]
 
 [ext_resource type="Texture2D" uid="uid://byynpi0mwj7bc" path="res://Sprites/Legacy/Backpack.png" id="1_0kmkw"]
 [ext_resource type="Script" path="res://Scripts/UI.gd" id="1_37w1o"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c7vpnwodhxn62" path="res://Sprites/Legacy/Thief.png" id="6_8ykot"]
 [ext_resource type="Script" path="res://Scripts/TransitionScreen.gd" id="7_orfr0"]
 [ext_resource type="Texture2D" uid="uid://y3j568hxraeu" path="res://Sprites/Legacy/Button.png" id="8_xin1e"]
+[ext_resource type="Texture2D" uid="uid://dv0ja7k4t2y7y" path="res://Sprites/IMG_4635_2-1.png.png" id="10_yyru7"]
 
 [node name="UI" type="CanvasLayer"]
 offset = Vector2(512, 256)
@@ -178,4 +179,33 @@ offset_bottom = 180.0
 bbcode_enabled = true
 text = "[center]Steal as much as you can!"
 
+[node name="GameOverScreen" type="TextureRect" parent="."]
+visible = false
+offset_left = -512.0
+offset_top = -315.0
+offset_right = 512.0
+offset_bottom = 317.0
+texture = ExtResource("10_yyru7")
+
+[node name="DayCounter" type="RichTextLabel" parent="GameOverScreen"]
+offset_left = 416.0
+offset_top = 100.0
+offset_right = 608.0
+offset_bottom = 140.0
+bbcode_enabled = true
+text = "[center]Game Over!"
+
+[node name="ButtonSprite" type="Sprite2D" parent="GameOverScreen"]
+position = Vector2(512, 458)
+texture = ExtResource("8_xin1e")
+
+[node name="QuitButton" type="Button" parent="GameOverScreen"]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 440.0
+offset_right = 560.0
+offset_bottom = 476.0
+text = "Exit Game"
+
 [connection signal="button_up" from="TransitionScreen/Button" to="TransitionScreen" method="_on_button_button_up"]
+[connection signal="button_up" from="GameOverScreen/QuitButton" to="." method="_on_quit_button_button_up"]

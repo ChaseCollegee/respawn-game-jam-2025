@@ -1,14 +1,14 @@
 [gd_scene load_steps=10 format=3 uid="uid://dnrriijueukeu"]
 
 [ext_resource type="Script" path="res://Scripts/Guard.gd" id="1_ikw75"]
-[ext_resource type="Texture2D" uid="uid://j0a6y38n8e0w" path="res://Sprites/Guard.png" id="1_x01dg"]
+[ext_resource type="SpriteFrames" uid="uid://cmeejypi258sm" path="res://Resources/GuardSpriteFrames.tres" id="2_m0nbi"]
 [ext_resource type="Script" path="res://Scripts/GuardVisionCone.gd" id="3_rjo4r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3t5wm"]
-size = Vector2(24, 24)
+size = Vector2(17, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d5y78"]
-size = Vector2(24, 24)
+size = Vector2(17, 29)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxx4d"]
 bg_color = Color(0, 0, 0, 1)
@@ -29,15 +29,18 @@ script = ExtResource("1_ikw75")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 target_desired_distance = 8.0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_x01dg")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_m0nbi")
+animation = &"Up"
 
 [node name="Collider" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_3t5wm")
 
 [node name="Hitbox" type="Area2D" parent="."]
 
 [node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_d5y78")
 
 [node name="DetectionBar" type="ProgressBar" parent="."]
