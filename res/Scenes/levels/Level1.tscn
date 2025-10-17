@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3jxc3iw4kgnu"]
+
+[ext_resource type="PackedScene" uid="uid://lp0o2esqqmux" path="res://Scenes/Main.tscn" id="1_cb3hd"]
+
+[node name="Level1" type="Node2D"]
+
+[node name="Node2D" parent="." instance=ExtResource("1_cb3hd")]
