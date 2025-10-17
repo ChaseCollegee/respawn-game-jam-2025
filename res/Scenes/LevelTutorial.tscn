@@ -1,18 +1,15 @@
-[gd_scene load_steps=22 format=4 uid="uid://dvuhwqsr32ta3"]
+[gd_scene load_steps=19 format=4 uid="uid://dvuhwqsr32ta3"]
 
 [ext_resource type="Script" path="res://Scripts/Main.gd" id="1_ghbmy"]
 [ext_resource type="Script" path="res://Scripts/CanvasModulate.gd" id="2_x4i1u"]
 [ext_resource type="TileSet" uid="uid://bdkynpvtpolkc" path="res://Resources/Tileset.tres" id="3_ent0y"]
 [ext_resource type="PackedScene" path="res://Scenes/HeistPlan.tscn" id="4_82tem"]
-[ext_resource type="Texture2D" uid="uid://2bagssdcv4cl" path="res://Sprites/Legacy/Bush Creature.png" id="5_hxgtd"]
-[ext_resource type="Texture2D" uid="uid://j30qennelidn" path="res://Sprites/Legacy/Tutorial Sprites/Tutorial Icon.png" id="6_1fx04"]
-[ext_resource type="Texture2D" uid="uid://b733pwm0qmc3n" path="res://Sprites/Legacy/Tutorial Sprites/W-1.png.png" id="7_00tfx"]
-[ext_resource type="Texture2D" uid="uid://ddmlskx8nqxle" path="res://Sprites/Legacy/Tutorial Sprites/S-1.png.png" id="8_8iesr"]
-[ext_resource type="Texture2D" uid="uid://dcuw4jlsbhpw7" path="res://Sprites/Legacy/Tutorial Sprites/D-1.png.png" id="9_b17wn"]
-[ext_resource type="Texture2D" uid="uid://dllkscxdmys26" path="res://Sprites/Legacy/Tutorial Sprites/A-1.png.png" id="10_5e0o3"]
+[ext_resource type="Script" path="res://Scenes/extra_sprites.gd" id="5_v2thm"]
+[ext_resource type="Script" path="res://Scenes/extra_sprites_2.gd" id="6_smexn"]
 [ext_resource type="PackedScene" path="res://Scenes/Door.tscn" id="11_nhvxa"]
 [ext_resource type="PackedScene" path="res://Scenes/GuardManager.tscn" id="12_y25yl"]
 [ext_resource type="PackedScene" path="res://Scenes/PatrolPoint.tscn" id="13_101xv"]
+[ext_resource type="PackedScene" path="res://Scenes/WallCamera.tscn" id="14_lxudb"]
 [ext_resource type="PackedScene" path="res://Scenes/ReportPoint.tscn" id="14_moxxh"]
 [ext_resource type="PackedScene" path="res://Scenes/Guard.tscn" id="15_0i5be"]
 [ext_resource type="PackedScene" path="res://Scenes/PursuitPoint.tscn" id="16_h25op"]
@@ -42,81 +39,147 @@ tile_map_data = PackedByteArray("AAAFAAYAAQACAAIAAAAGAAYAAQACAAIAAAAHAAcAAQAAAAQ
 tile_set = ExtResource("3_ent0y")
 
 [node name="HeistPlan" parent="." instance=ExtResource("4_82tem")]
+position = Vector2(496, 56)
 
 [node name="ExtraSprites" type="Node2D" parent="."]
-visible = false
+script = ExtResource("5_v2thm")
 
-[node name="BushCreature" type="Sprite2D" parent="ExtraSprites"]
-position = Vector2(-96, 64)
-texture = ExtResource("5_hxgtd")
+[node name="RichTextLabel" type="RichTextLabel" parent="ExtraSprites"]
+modulate = Color(0, 1, 0, 1)
+offset_left = -32.0
+offset_top = 488.0
+offset_right = 272.0
+offset_bottom = 608.0
+text = "Hey! Ready to steal some valuables?
+Let's look around the area first...
 
-[node name="TutorialIcon" type="Sprite2D" parent="ExtraSprites"]
-position = Vector2(208, 176)
-texture = ExtResource("6_1fx04")
+You can move around with 
+[W] [A] [S] [D]"
 
-[node name="W-1_png" type="Sprite2D" parent="ExtraSprites"]
-position = Vector2(144, 206)
-texture = ExtResource("7_00tfx")
+[node name="RichTextLabel7" type="RichTextLabel" parent="ExtraSprites"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 552.0
+offset_top = -120.0
+offset_right = 808.0
+text = "The camera can spot you easily. Should plan to avoid them during the heist..."
 
-[node name="S-1_png" type="Sprite2D" parent="ExtraSprites"]
-position = Vector2(144, 238)
-texture = ExtResource("8_8iesr")
+[node name="RichTextLabel5" type="RichTextLabel" parent="ExtraSprites"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 328.0
+offset_top = -16.0
+offset_right = 696.0
+offset_bottom = 104.0
+text = "The place is big and we don't have much time!
+Dash with right-click.
+Be aware of the cooldown. "
 
-[node name="D-1_png" type="Sprite2D" parent="ExtraSprites"]
-position = Vector2(172, 238)
-texture = ExtResource("9_b17wn")
+[node name="RichTextLabel3" type="RichTextLabel" parent="ExtraSprites"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 304.0
+offset_top = 280.0
+offset_right = 640.0
+offset_bottom = 376.0
+text = "Press [M] to look at the museum brochure.
+It's gonna be pretty dark at night, so you should plan your routes on your map!"
 
-[node name="A-1_png" type="Sprite2D" parent="ExtraSprites"]
-position = Vector2(116, 238)
-texture = ExtResource("10_5e0o3")
+[node name="RichTextLabel4" type="RichTextLabel" parent="ExtraSprites"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 8.0
+offset_top = 232.0
+offset_right = 216.0
+offset_bottom = 360.0
+text = "Over here!
+Press [Space] to Google the exhibit
+and learn about the value.
+Is it worth it...?"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ExtraSprites"]
+modulate = Color(0, 1, 0, 1)
+offset_left = 384.0
+offset_top = 488.0
+offset_right = 688.0
+offset_bottom = 608.0
+text = "Pay attention to your watch.
+You really need to rob this place tonight, so the day time is your only chance to plan ahead!"
+
+[node name="RichTextLabel6" type="RichTextLabel" parent="ExtraSprites"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 392.0
+offset_top = 96.0
+offset_right = 568.0
+offset_bottom = 200.0
+text = "Blue doors are only for the guards..."
+
+[node name="ExtraSprites2" type="Node2D" parent="."]
+script = ExtResource("6_smexn")
+
+[node name="RichTextLabel8" type="RichTextLabel" parent="ExtraSprites2"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 184.0
+offset_top = 336.0
+offset_right = 488.0
+offset_bottom = 456.0
+text = "Look! It's your plans!
+Hope you made some good notes!"
+
+[node name="RichTextLabel9" type="RichTextLabel" parent="ExtraSprites2"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 8.0
+offset_top = 232.0
+offset_right = 216.0
+offset_bottom = 360.0
+text = "Now steal some exhibits using [Space]."
+
+[node name="RichTextLabel10" type="RichTextLabel" parent="ExtraSprites2"]
+modulate = Color(0, 0, 1, 1)
+offset_left = 256.0
+offset_top = 256.0
+offset_right = 512.0
+offset_bottom = 384.0
+text = "Now that it's past closing time,
+you should avoid the guards.
+Remeber your dash!"
 
 [node name="DoorContainer" type="Node2D" parent="."]
 
 [node name="Door" parent="DoorContainer" instance=ExtResource("11_nhvxa")]
-position = Vector2(256, -592)
-
-[node name="Door2" parent="DoorContainer" instance=ExtResource("11_nhvxa")]
-position = Vector2(400, -768)
-isVertical = true
-
-[node name="Door3" parent="DoorContainer" instance=ExtResource("11_nhvxa")]
-position = Vector2(112, -768)
-isVertical = true
-
-[node name="Door4" parent="DoorContainer" instance=ExtResource("11_nhvxa")]
-position = Vector2(256, -944)
+position = Vector2(464, 80)
+isMini = true
 
 [node name="GuardManager" parent="." instance=ExtResource("12_y25yl")]
 
 [node name="PatrolPoint" parent="GuardManager" instance=ExtResource("13_101xv")]
-position = Vector2(256, -160)
+position = Vector2(472, 16)
 
 [node name="PatrolPoint2" parent="GuardManager" instance=ExtResource("13_101xv")]
-position = Vector2(-344, -176)
+position = Vector2(312, 16)
 
 [node name="PatrolPoint3" parent="GuardManager" instance=ExtResource("13_101xv")]
-position = Vector2(-336, -1176)
+position = Vector2(304, 336)
 
 [node name="PatrolPoint4" parent="GuardManager" instance=ExtResource("13_101xv")]
-position = Vector2(856, -1168)
+position = Vector2(112, 336)
 
 [node name="PatrolPoint5" parent="GuardManager" instance=ExtResource("13_101xv")]
-position = Vector2(848, -168)
+position = Vector2(640, 336)
+
+[node name="PatrolPoint6" parent="GuardManager" instance=ExtResource("13_101xv")]
+position = Vector2(848, 400)
+
+[node name="PatrolPoint7" parent="GuardManager" instance=ExtResource("13_101xv")]
+position = Vector2(912, 88)
+
+[node name="PatrolPoint8" parent="GuardManager" instance=ExtResource("13_101xv")]
+position = Vector2(784, -72)
+
+[node name="PatrolPoint9" parent="GuardManager" instance=ExtResource("13_101xv")]
+position = Vector2(600, -240)
 
 [node name="ReportPoint" parent="GuardManager" instance=ExtResource("14_moxxh")]
-position = Vector2(256, -768)
+position = Vector2(480, 168)
 
 [node name="Guard" parent="GuardManager" instance=ExtResource("15_0i5be")]
-position = Vector2(208, -848)
-
-[node name="Guard2" parent="GuardManager" instance=ExtResource("15_0i5be")]
-position = Vector2(304, -848)
-
-[node name="Guard3" parent="GuardManager" instance=ExtResource("15_0i5be")]
-position = Vector2(208, -688)
-
-[node name="Guard4" parent="GuardManager" instance=ExtResource("15_0i5be")]
-position = Vector2(304, -688)
+position = Vector2(472, 160)
 
 [node name="PursuitPoint" parent="GuardManager" instance=ExtResource("16_h25op")]
 position = Vector2(216, -768)
@@ -181,7 +244,7 @@ awarenessWhenStolen = 25
 maxInteractionTime = 3.0
 
 [node name="Exhibit17" parent="GuardManager" instance=ExtResource("17_py8te")]
-position = Vector2(112, 328)
+position = Vector2(112, 392)
 scale = Vector2(0.8, 0.8)
 displayName = "Ruby"
 sprite = ExtResource("18_jmdff")
@@ -199,10 +262,14 @@ size = 3
 awarenessWhenStolen = 25
 maxInteractionTime = 3.0
 
+[node name="WallCamera" parent="GuardManager" instance=ExtResource("14_lxudb")]
+position = Vector2(720, -128)
+rotation = 3.15597
+
 [node name="Truck" parent="." instance=ExtResource("19_72rio")]
 position = Vector2(225, 1400)
 
 [node name="Thief" parent="." instance=ExtResource("20_87wyl")]
-position = Vector2(325, 480)
+position = Vector2(325, 488)
 
 [node name="Map" parent="." instance=ExtResource("21_74xew")]
