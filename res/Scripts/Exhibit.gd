@@ -69,7 +69,7 @@ func update():
 	if (stolen):
 		interactionTime = 0
 		displaying = false
-		$Sprite2D.texture = Poop
+		$Sprite2D.texture = null
 	elif(inThiefRange && !displaying):
 		displaying = true
 	elif(!inThiefRange && displaying):

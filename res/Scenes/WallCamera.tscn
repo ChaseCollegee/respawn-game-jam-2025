@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://bxlchfncb6v7v"]
 
 [ext_resource type="Script" path="res://Scripts/WallCamera.gd" id="1_mgbjx"]
-[ext_resource type="Texture2D" uid="uid://dreco6day4xtj" path="res://Sprites/Security Camera Arm.png" id="2_qsk3g"]
-[ext_resource type="Texture2D" uid="uid://ta7lfvpfgvdb" path="res://Sprites/Security Camera.png" id="3_uclrm"]
+[ext_resource type="Texture2D" uid="uid://dreco6day4xtj" path="res://Sprites/Legacy/Security Camera Arm.png" id="2_qsk3g"]
+[ext_resource type="Texture2D" uid="uid://ta7lfvpfgvdb" path="res://Sprites/Legacy/Security Camera.png" id="3_uclrm"]
 [ext_resource type="Script" path="res://Scripts/CameraVisionCone.gd" id="4_yww6q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ye51"]

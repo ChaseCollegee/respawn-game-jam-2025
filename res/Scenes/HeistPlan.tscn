@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dktenulln0klq"]
+[gd_scene format=3 uid="uid://dag0bckekreoy"]
 
 [node name="HeistPlan" type="Sprite2D"]
 position = Vector2(260, 0)

@@ -14,8 +14,8 @@ var isDay: bool = true
 var gracePeriod: float
 var timePassed: float
 var timePassing: bool
-@export var dayLength: float = 20
-@export var nightLength: float = 20
+@export var dayLength: float = 60
+@export var nightLength: float = 120
 var globalAwareness: float = 0
 var timesNightExtended: int = 0
 var gameOver: bool = false
@@ -49,6 +49,7 @@ func startDay():
 func endDay():
 	timePassing = false
 	
+	$Thief.position = playerStartPosition
 	isDay = false
 	$Truck.visible = true
 	gracePeriod = 2.5
@@ -58,7 +59,6 @@ func endDay():
 
 func startNight():
 	timePassing = true
-	$Thief.position = playerStartPosition
 
 	heist_plan.show()
 
