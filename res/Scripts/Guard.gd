@@ -110,16 +110,26 @@ func _physics_process(delta):
 				if(thiefInView):
 					inPursuit = true
 					guardManager.lastKnownThiefPosition = player.position
-				if(position.distance_to(player.position) < 48):
+				if(position.distance_to(player.position) < 60):
 					arrestTime += delta
 					if (arrestTime >= maxArrestTime):
 						main.gameOver = true
+						main.timePassing = false
 				else:
 					arrestTime = 0
-				if(position.distance_to(player.position) > 40):
+				if(position.distance_to(player.position) > 48):
 					velocity *= guardManager.runningScale
 					move_and_slide()
-		
+		if(velocity.x > 0 && abs(velocity.x) > abs(velocity.y) / 2):
+			$Sprite2D.play("Right")
+		elif(velocity.x < 0 && abs(velocity.x) > abs(velocity.y) / 2):
+			$Sprite2D.play("Left")
+		elif(velocity.y < 0):
+			$Sprite2D.play("Up")
+		elif(velocity.y > 0):
+			$Sprite2D.play("Down")
+		else:
+			$Sprite2D.play("Idle")
 
 func _on_vision_cone_area_area_entered(area):
 	#Gets the parent node of the area that was hit (parent is what actually matters)

@@ -1,15 +1,15 @@
 [gd_scene load_steps=7 format=3 uid="uid://bgqptoihac2ja"]
 
 [ext_resource type="Script" path="res://Scripts/Thief.gd" id="1_ames4"]
-[ext_resource type="Texture2D" uid="uid://c7vpnwodhxn62" path="res://Sprites/Thief.png" id="1_qlam7"]
 [ext_resource type="PackedScene" uid="uid://br6yn167m1rf2" path="res://Scenes/UI.tscn" id="2_12r7j"]
 [ext_resource type="Texture2D" uid="uid://ca4vjpe5ex4bd" path="res://Sprites/Light.png" id="2_wdbrr"]
+[ext_resource type="SpriteFrames" uid="uid://y6mvsy6hasma" path="res://Resources/ThiefSpriteFrames.tres" id="3_jad8a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t5l63"]
-size = Vector2(24, 24)
+size = Vector2(15.75, 26.1875)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_62cn7"]
-radius = 17.0294
+radius = 19.0
 
 [node name="Thief" type="CharacterBody2D"]
 script = ExtResource("1_ames4")
@@ -25,23 +25,27 @@ texture_scale = 0.6
 position_smoothing_enabled = true
 position_smoothing_speed = 3.0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-texture = ExtResource("1_qlam7")
+sprite_frames = ExtResource("3_jad8a")
+animation = &"Down"
 
 [node name="Collider" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6.09375)
 shape = SubResource("RectangleShape2D_t5l63")
 
 [node name="Hitbox" type="Area2D" parent="."]
 metadata/isHitbox = true
 
 [node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 6.0625)
 shape = SubResource("RectangleShape2D_t5l63")
 
 [node name="InteractionRange" type="Area2D" parent="."]
 metadata/isHitbox = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionRange"]
+position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_62cn7")
 
 [node name="UI" parent="." instance=ExtResource("2_12r7j")]

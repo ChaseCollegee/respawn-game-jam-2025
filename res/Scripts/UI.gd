@@ -30,6 +30,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if(main.gameOver):
+		$GameOverScreen.visible = true
 	if(main.timePassed >= alarmThreshold && !main.isDay && fmod(main.timePassed, onDuration + offDuration) >= onDuration):
 		$Alarm.visible = true
 	else:
@@ -83,3 +85,7 @@ func updateLoot():
 				itemList[curInventorySize].modulate.a = 0.4
 			lootSize -= 1
 			curInventorySize += 1
+
+func _on_quit_button_button_up():
+	if(main.gameOver):
+		get_tree().quit()
