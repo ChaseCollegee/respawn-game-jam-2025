@@ -37,6 +37,7 @@ func startDay():
 func endDay():
 	timePassing = false
 	
+	$Thief.position = playerStartPosition
 	isDay = false
 	$Truck.visible = true
 	gracePeriod = 2.5
@@ -44,7 +45,6 @@ func endDay():
 
 func startNight():
 	timePassing = true
-	$Thief.position = playerStartPosition
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

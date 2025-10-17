@@ -188,6 +188,7 @@ offset_bottom = 317.0
 texture = ExtResource("10_yyru7")
 
 [node name="DayCounter" type="RichTextLabel" parent="GameOverScreen"]
+layout_mode = 0
 offset_left = 416.0
 offset_top = 100.0
 offset_right = 608.0

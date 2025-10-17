@@ -64,8 +64,6 @@ func _physics_process(delta):
 		move_and_slide()
 	
 func _process(delta):
-	if(main.gameOver):
-		main.endNight()
 	if(interactableList.size() > 0):
 		targetInteractable = interactableList[0]
 		if(Input.is_action_pressed("Interact") && targetInteractable != null):
