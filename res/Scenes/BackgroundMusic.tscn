@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dk5nixr3wj8cj"]
+
+[ext_resource type="AudioStream" uid="uid://sabpr6sxr8d2" path="res://Assets/Sketchbook 2024-11-07.ogg" id="1_ttjp2"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_ttjp2")
+autoplay = true
+parameters/looping = true

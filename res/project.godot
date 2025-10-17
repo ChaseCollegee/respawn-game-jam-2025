@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Respawn 2025"
-run/main_scene="res://Scenes/LevelA.tscn"
+run/main_scene="res://Scenes/MainMenu.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+BackgroundMusic="*res://Scenes/BackgroundMusic.tscn"
 
 [display]
 
