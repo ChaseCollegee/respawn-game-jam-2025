@@ -11,7 +11,7 @@ var guardManager
 @export var size: int
 @export var awarenessWhenStolen: int
 
-var Poop: CompressedTexture2D = preload("res://Sprites/Poop.png")
+var Poop: CompressedTexture2D = preload("res://Sprites/Legacy/Poop.png")
 
 var stolen: bool = false
 var stolenTonight: bool = false

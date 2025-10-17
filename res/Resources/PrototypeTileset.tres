@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" load_steps=6 format=3 uid="uid://b3gd2hquww18y"]
 
-[ext_resource type="Texture2D" uid="uid://c6ufjljw76jea" path="res://Sprites/Prototype Tileset 3.png" id="1_qjmeo"]
+[ext_resource type="Texture2D" uid="uid://c6ufjljw76jea" path="res://Sprites/Legacy/Prototype Tileset 3.png" id="1_qjmeo"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_sicup"]
 vertices = PackedVector2Array(16, 16, -16, 16, -16, -16, 16, -16)
